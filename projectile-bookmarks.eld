@@ -1,1 +1,1 @@
-("~/.emacs.d/" "~/Projects/personal_website/" "~/Monero/xmrig/" "~/Projects/LemonWedge/")
+("~/.emacs.d/" "~/Monero/xmrig/" "~/Projects/personal_website/" "~/Projects/LemonWedge/")

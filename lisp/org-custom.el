@@ -65,4 +65,7 @@
 	  )
 
 
+'(org-agenda-files (list org-directory))
+'(org-directory "~/Documents/org")
+
 (provide 'org-custom)
