@@ -1,1 +1,0 @@
-("~/Projects/bashrc/" "~/.emacs.d/" "~/Projects/personal_website/" "~/Monero/xmrig/" "~/Projects/LemonWedge/")

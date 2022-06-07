@@ -1,0 +1,5 @@
+
+
+(setq TeX-PDF-mode t)
+
+(provide 'latex)

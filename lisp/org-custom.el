@@ -46,7 +46,9 @@
   (visual-line-mode)
 
   (require 'org-bullets)
-  (org-bullets-mode +1)
+  (org-bullets-mode 1)
+  (org-indent-mode 1)
+  (visual-line-mode 1)
 
   (setq org-blank-before-new-entry (quote ((heading . nil)
                                          (plain-list-item . nil))))
