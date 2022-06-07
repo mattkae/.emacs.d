@@ -52,6 +52,11 @@
   ;; Smooth scroll
   (require 'smooth-scrolling)
   (smooth-scrolling-mode 1)
+
+  ;; Show flycheck always and after save
+  (use-package flycheck :ensure t)
+  (global-flycheck-mode)
+  (add-hook 'after-init-hook #'global-flycheck-mode)
 )
 
 (provide 'general)

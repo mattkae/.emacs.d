@@ -677,6 +677,17 @@
 	     ("Phil Sainty" . "psainty@orcon.net.nz"))
 	    (:maintainer "Phil Sainty" . "psainty@orcon.net.nz")
 	    (:url . "https://savannah.nongnu.org/projects/delight"))])
+ (detached .
+	   [(0 7)
+	    ((emacs
+	      (27 1)))
+	    "A package to launch, and manage, detached processes" tar
+	    ((:url . "https://sr.ht/~niklaseklund/detached.el/")
+	     (:keywords "convenience" "processes")
+	     (:maintainer "Niklas Eklund" . "niklas.eklund@posteo.net")
+	     (:authors
+	      ("Niklas Eklund" . "niklas.eklund@posteo.net"))
+	     (:commit . "8402e7ef4574c719f114b15f89b4aecdddea1e1e"))])
  (devdocs .
 	  [(0 4)
 	   ((emacs
@@ -795,16 +806,18 @@
 	     ("Chong Yidong" . "cyd@gnu.org"))
 	    (:maintainer "Chong Yidong" . "cyd@gnu.org"))])
  (dtache .
-	 [(0 6)
+	 [(0 7)
 	  ((emacs
-	    (27 1)))
-	  "Run and interact with detached shell commands" tar
-	  ((:url . "https://www.gitlab.com/niklaseklund/dtache.git")
+	    (27 1))
+	   (detached
+	    (0 7)))
+	  "A package to launch, and manage, dtache processes" tar
+	  ((:url . "https://sr.ht/~niklaseklund/dtache.el/")
 	   (:keywords "convenience" "processes")
 	   (:maintainer "Niklas Eklund" . "niklas.eklund@posteo.net")
 	   (:authors
 	    ("Niklas Eklund" . "niklas.eklund@posteo.net"))
-	   (:commit . "4ecda689e4ccddc23805a22484c95c4f3f65e3bb"))])
+	   (:commit . "b194f96af4e6298fe086a844115ea23300be7166"))])
  (dts-mode .
 	   [(1 0)
 	    ((emacs
@@ -881,7 +894,7 @@
 	      (:maintainer "Markus Triska" . "triska@metalevel.at")
 	      (:url . "https://www.metalevel.at/ediprolog/"))])
  (eev .
-      [(20220416)
+      [(20220518)
        ((emacs
 	 (24 4)))
        "Support for e-scripts (eepitch blocks, elisp hyperlinks, etc)" tar
@@ -890,7 +903,7 @@
 	(:maintainer "Eduardo Ochs" . "eduardoochs@gmail.com")
 	(:authors
 	 ("Eduardo Ochs" . "eduardoochs@gmail.com"))
-	(:commit . "84a0b6e6bb247efcb519c1e32de172aa55e184c7"))])
+	(:commit . "9019554599f37803fac0bfeb4efad77f024209ef"))])
  (eglot .
 	[(1 8)
 	 ((emacs
@@ -962,7 +975,7 @@
 		     (:url . "https://elpa.gnu.org/packages/elisp-benchmarks.html")
 		     (:commit . "70e38dbfa8f4acbdebfd0f417410d99f5031e05f"))])
  (embark .
-	 [(0 16)
+	 [(0 17)
 	  ((emacs
 	    (26 1)))
 	  "Conveniently act on minibuffer completions" tar
@@ -971,7 +984,7 @@
 	   (:maintainer "Omar Antolín Camarena" . "omar@matem.unam.mx")
 	   (:authors
 	    ("Omar Antolín Camarena" . "omar@matem.unam.mx"))
-	   (:commit . "5faf1389162dd64bfe3511dfb8f52c18efb5140b"))])
+	   (:commit . "97270d725761ee02db461b45b18ec16ae31f203e"))])
  (embark-consult .
 		 [(0 5)
 		  ((emacs
@@ -1954,6 +1967,17 @@
 	       (:keywords "theme" "dark" "light")
 	       (:maintainer "Nicolas P. Rougier" . "Nicolas.Rougier@inria.fr")
 	       (:commit . "c4f296d349cf5ef2efd88d68535a4dbf577b9a87"))])
+ (nftables-mode .
+		[(1 1)
+		 ((emacs
+		   (25 1)))
+		 "Major mode for editing nftables" tar
+		 ((:keywords "convenience")
+		  (:maintainer nil . "emacs-devel@gnu.org")
+		  (:authors
+		   ("Trent W. Buck" . "trentbuck@gmail.com"))
+		  (:url . "https://elpa.gnu.org/packages/nftables-mode.html")
+		  (:commit . "05600129ee8ea0774c6ac446a2bd18fc1dde54eb"))])
  (nhexl-mode .
 	     [(1 5)
 	      ((emacs
@@ -2251,7 +2275,7 @@
 	     ("Phillip Lord" . "phillip.lord@russet.org.uk"))
 	    (:url . "http://elpa.gnu.org/packages/persist.html"))])
  (phps-mode .
-	    [(0 4 20)
+	    [(0 4 22)
 	     ((emacs
 	       (26)))
 	     "Major mode for PHP with code intelligence" tar
@@ -2260,7 +2284,7 @@
 	      (:maintainer "Christian Johansson" . "christian@cvj.se")
 	      (:authors
 	       ("Christian Johansson" . "christian@cvj.se"))
-	      (:commit . "3a09d15aa143b175235674f4cd45f92b0b0a6c36"))])
+	      (:commit . "69d4de374b1696bebf1fda5c9f8e1652b1b0fe2b"))])
  (pinentry .
 	   [(0 1)
 	    nil "GnuPG Pinentry server implementation" single
@@ -2850,6 +2874,19 @@
 	       (:authors
 		("Alex Harsanyi" . "AlexHarsanyi@gmail.com"))
 	       (:keywords "languages" "sql"))])
+ (srht .
+       [(0 1)
+	((emacs
+	  (27 1))
+	 (plz
+	  (0 1)))
+	"Sourcehut" tar
+	((:url . "https://sr.ht/~akagi/srht.el/")
+	 (:keywords "comm" "vc")
+	 (:maintainer "Aleksandr Vityazev" . "avityazev@posteo.org")
+	 (:authors
+	  ("Aleksandr Vityazev" . "avityazev@posteo.org"))
+	 (:commit . "e4648260024bef41006bc77b18a598623e7d7201"))])
  (ssh-deploy .
 	     [(3 1 13)
 	      ((emacs
@@ -3019,7 +3056,7 @@
 	  ("Oleh Krehel" . "ohwoeowho@gmail.com"))
 	 (:keywords "convenience"))])
  (tmr .
-      [(0 2 3)
+      [(0 3 0)
        ((emacs
 	 (27 1)))
        "Set timers using a convenient notation" tar
@@ -3027,8 +3064,9 @@
 	(:keywords "convenience" "timer")
 	(:maintainer "Protesilaos Stavrou" . "info@protesilaos.com")
 	(:authors
-	 ("Protesilaos Stavrou" . "info@protesilaos.com"))
-	(:commit . "7157ec61c451e3b97ba6117688d0de52bf294bea"))])
+	 ("Protesilaos Stavrou" . "info@protesilaos.com")
+	 ("Damien Cassou" . "damien@cassou.me"))
+	(:commit . "79a57fce5139f764eee1a7f1414e3075d4e1549b"))])
  (tomelr .
 	 [(0 4 3)
 	  ((emacs
