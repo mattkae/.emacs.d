@@ -1,4 +1,6 @@
 elpa
 projectile-bookmarks.eld
 irony
-*~
+auto-save-list
+*.~
+projects
