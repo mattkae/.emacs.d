@@ -4,10 +4,10 @@
   (setq c-indent-level 4)                  ;; Default is 2
   (c-set-offset 'brace-list-open 0)
 
-
   (setq tab-stop-list '(4 8 12 16 20 24 28 32 36 40 44 48 52 56 60))
   (setq tab-width 4)
-  (electric-indent-mode 0)
+  (cmake-ide-setup)
+  ;; (electric-indent-mode 0)
   )
 
 ;; == irony-mode ==
@@ -51,4 +51,7 @@
 (eval-after-load 'flycheck
   '(add-hook 'flycheck-mode-hook #'flycheck-irony-setup))
 
+(require 'cmake-ide)
+
 (provide 'cpp)
+
