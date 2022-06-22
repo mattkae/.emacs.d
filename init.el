@@ -14,7 +14,7 @@
 
 
 (setq package-list
-    '(tide auctex evil js2-highlight-vars ac-js2 js2-refactor js2-mode flycheck-irony company-irony all-the-icons req-package projectile irony org web-mode cmake-mode rtags))
+    '(tide auctex evil js2-highlight-vars ac-js2 js2-refactor js2-mode flycheck-irony company-irony all-the-icons req-package projectile irony org web-mode cmake-ide rtags))
 
 ; fetch the list of packages available 
 (unless package-archive-contents
