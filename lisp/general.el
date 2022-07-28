@@ -36,6 +36,7 @@
   (setq inhibit-splash-screen t)
   (setq initial-scratch-message "")
   (setq initial-major-mode 'text-mode)
+  (desktop-save-mode 1)
 
   ;; Projectile for projects
   (require 'projectile)

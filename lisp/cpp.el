@@ -6,7 +6,6 @@
 
   (setq tab-stop-list '(4 8 12 16 20 24 28 32 36 40 44 48 52 56 60))
   (setq tab-width 4)
-  (cmake-ide-setup)
   ;; (electric-indent-mode 0)
   )
 
@@ -52,6 +51,7 @@
   '(add-hook 'flycheck-mode-hook #'flycheck-irony-setup))
 
 (require 'cmake-ide)
+(cmake-ide-setup)
 
 (provide 'cpp)
 
