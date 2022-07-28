@@ -4,3 +4,4 @@ irony
 auto-save-list
 *.~
 projects
+.mc-lists.el
