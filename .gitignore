@@ -5,3 +5,4 @@ auto-save-list
 *.~
 projects
 .emacs.desktop
+.mc-lists.el
