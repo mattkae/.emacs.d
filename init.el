@@ -38,7 +38,7 @@
 ;; Theme
 (load-theme 'vs-light t)
 (set-face-attribute 'region nil :background "#ffffcd")
-(setq debug-on-error t)
+;; (setq debug-on-error t) Uncomment if you would liek to debug errors!
 
 (require 'evil)
 (evil-mode 1)
