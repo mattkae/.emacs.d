@@ -22,8 +22,8 @@
 
   ;; Margin
   (global-linum-mode 1)
-  (require 'minimap)
-  (minimap-mode 1)
+  ;;(require 'minimap)
+  ;;(minimap-mode 1)
   (require 'perfect-margin)
   (perfect-margin-mode 1)
 
