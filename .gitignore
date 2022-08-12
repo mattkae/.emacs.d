@@ -7,3 +7,4 @@ projects
 .emacs.desktop
 .mc-lists.el
 .emacs.desktop.lock
+projectile.cache

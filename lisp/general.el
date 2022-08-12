@@ -41,13 +41,15 @@
   ;; Projectile for projects
   (require 'projectile)
   (projectile-mode +1)
-  (define-key projectile-mode-map (kbd "s-p") 'projectile-command-map)
-
+  (define-key projectile-mode-map (kbd "s-q") 'projectile-command-map)
+  (define-key projectile-mode-map [?\s-t] 'projectile-switch-project)
+  (define-key projectile-mode-map [?\s-p] 'projectile-find-file)
+ 
   ;; Tree
   (require 'neotree)
   (global-set-key [f8] 'neotree-toggle)
   (setq neo-smart-open t)
-  (setq projectile-switch-project-action 'neotree-projectile-action)
+  ;;(setq projectile-switch-project-action 'neotree-projectile-action)
   (setq neo-theme (if (display-graphic-p) 'icons 'arrow))
 
   ;; Smooth scroll
