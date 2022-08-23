@@ -12,7 +12,7 @@
   ;; (electric-indent-mode 0)
   )
 
-;; == irony-mode ==
+; == irony-mode ==
 (use-package irony
   :ensure t
   :defer t

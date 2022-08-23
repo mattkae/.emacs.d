@@ -1,5 +1,7 @@
 (defun setup-js()
   (setq js-indent-level 2)
+  (hl-line-mode 1)
+  (set-face-background hl-line-face "#EFEFEF")
  )
 
 (add-to-list 'auto-mode-alist '("\\.jsx$" . web-mode))
