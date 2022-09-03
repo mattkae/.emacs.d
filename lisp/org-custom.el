@@ -1,6 +1,8 @@
-;; https://zzamboni.org/post/beautifying-org-mode-in-emacs/
+
+;;; Code:
 
 (defun org-custom-hook()
+  "Custom org mode hook."
   (setq org-hide-emphasis-markers t)
   (font-lock-add-keywords 'org-mode
                           '(("^ *\\([-]\\) "
@@ -69,4 +71,7 @@
 '(org-agenda-files (list org-directory))
 '(org-directory "~/Documents/org")
 
+(add-hook 'org-mode-hook 'org-custom-hook)
+
 (provide 'org-custom)
+;;; org-custom.el ends here

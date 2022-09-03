@@ -1,7 +1,7 @@
-;;; package --- Summary
 
 ;;; Code:
 (defun setup-c()
+  "Set up c common mode."
   (setq c++-tab-always-indent 0)
   (setq c-basic-offset 4)                  ;; Default is 2
   (setq c-indent-level 4)                  ;; Default is 2
@@ -12,7 +12,7 @@
   ;; (electric-indent-mode 0)
   )
 
-; == irony-mode ==
+;; Irony mode.
 (use-package irony
   :ensure t
   :defer t
@@ -34,5 +34,8 @@
 
 (require 'cmake-ide)
 (cmake-ide-setup)
-(provide 'cpp)
 
+(add-hook 'c-mode-common-hook 'setup-c)
+
+(provide 'cpp)
+;;; cpp.el ends here
