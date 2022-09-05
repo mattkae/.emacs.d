@@ -37,17 +37,32 @@
 )
 (add-hook 'js2-mode-hook 'my-js2-mode-hook)
 (add-hook 'js2-mode-hook 'eglot-ensure)
+(add-hook 'js2-mode-hook #'smartparens-mode)
 (push '("\\.js[x]?\\'" . js2-mode) auto-mode-alist)
+(define-key js2-mode-map (kbd "M-.") nil)
+(add-hook 'js2-mode-hook (lambda ()
+						   (add-hook 'xref-backend-functions #'xref-js2-xref-backend nil t)))
+(setq js2-highlight-level 3)
+(setq js2-idle-timer-delay 0.1)
 
 ;; JS2-Refactor
 (use-package js2-refactor)
 (add-hook 'js2-mode-hook #'js2-refactor-mode)
-(js2r-add-keybindings-with-prefix "C-c C-r")
+(defun keybind-setup()
+  "Set up the keybinds."
+  (local-set-key [f2] 'js2r-rename-var)
+)
+(add-hook 'js2-mode-hook 'keybind-setup)
 
 ;; Web goodies
 (autoload 'json-mode "json-mode"
   "Use the json-mode package to provide 'json-mode on-demand."
   t)
+
+;; Ignore certain directories in projectile
+(with-eval-after-load 'projectile
+    (add-to-list 'projectile-globally-ignored-directories "node_modules")
+    (add-to-list 'projectile-project-root-files "package.json"))
 
 (provide 'web)
 ;;; web.el ends here
