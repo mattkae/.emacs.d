@@ -34,14 +34,14 @@
 (global-linum-mode 1)
 ;;(require 'minimap)
 ;;(minimap-mode 1)
-(require 'perfect-margin)
-(perfect-margin-mode 1)
+(setq-default left-fringe-width  10)
+(setq-default right-fringe-width  0)
+(set-face-attribute 'fringe nil :background "white")
 
 ;; Initialization screen
 (setq inhibit-splash-screen t)
 (setq initial-scratch-message "")
 (setq initial-major-mode 'text-mode)
-										;(desktop-save-mode 1)
 
 ;; Projectile for project navigation
 (require 'projectile)
@@ -49,6 +49,12 @@
 (define-key projectile-mode-map (kbd "s-q") 'projectile-command-map)
 (define-key projectile-mode-map [?\s-t] 'projectile-switch-project)
 (define-key projectile-mode-map [?\s-p] 'projectile-find-file)
+
+;; Ido mode text matching
+(ido-mode t)
+(setq ido-enable-flex-matching t)
+(require 'ido-vertical-mode)
+(ido-vertical-mode)
 
 ;; Tree
 (require 'neotree)

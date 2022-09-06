@@ -8,3 +8,4 @@ projects
 .mc-lists.el
 .emacs.desktop.lock
 projectile.cache
+ido.last
