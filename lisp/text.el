@@ -3,6 +3,8 @@
 (defun setup-text-mode ()
   "Disable word wrap in text mode."
   (setq word-wrap t)
+  (require 'flyspell)
+  (flyspell-mode 1)
 )
 
 (add-hook 'text-mode-hook 'setup-text-mode)
