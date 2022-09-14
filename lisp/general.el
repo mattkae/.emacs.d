@@ -51,10 +51,13 @@
 (define-key projectile-mode-map [?\s-p] 'projectile-find-file)
 
 ;; Ido mode text matching
-(ido-mode t)
-(setq ido-enable-flex-matching t)
-(require 'ido-vertical-mode)
-(ido-vertical-mode)
+(require 'ivy)
+(ivy-mode 1)
+(global-set-key (kbd "C-x C-f") 'counsel-find-file)
+;(ido-mode t)
+;(setq ido-enable-flex-matching t)
+;(require 'ido-vertical-mode)
+;(ido-vertical-mode)
 
 ;; Tree
 (require 'neotree)
