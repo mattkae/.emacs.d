@@ -48,6 +48,7 @@
 (require 'text)
 (require 'org-custom)
 (require 'web)
+(require 'json)
 (require 'markdown)
 
 (custom-set-variables
