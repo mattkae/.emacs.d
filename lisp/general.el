@@ -76,12 +76,7 @@
 (evil-define-key 'normal neotree-mode-map (kbd "H") 'neotree-hidden-file-toggle)
 
 ;; Smooth scroll
-(setq redisplay-dont-pause t
-      scroll-margin 1
-      scroll-step 1
-      scroll-conservatively 10000
-      scroll-preserve-screen-position 1)
-
+(good-scroll-mode 1)
 
 ;; Line highlighting
 (global-hl-line-mode 1)
