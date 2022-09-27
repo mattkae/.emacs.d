@@ -1,6 +1,15 @@
 # Emacs Configuration file
 Emacs configuration file
 
+## Keybinds
+### General
+- Jump to symbol: `C-]` or `gd`
+- Jump back from symbol: `C-o`
+
+## Web
+- Refactor JS/TS: `F2`
+
+
 ## Per-language Features
 
 ### JavaScript/TypeScript
