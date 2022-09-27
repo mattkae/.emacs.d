@@ -59,6 +59,13 @@
 (add-hook 'typescript-mode-hook #'setup-ts-mode)
 (add-hook 'typescriptreact-mode-hook #'setup-ts-mode)
 
+;; Tide for refactoring
+(defun setup-tide-mode()
+  (tide-setup)
+  (local-set-key [f2] 'tide-rename-symbol)
+)
+(add-hook 'typescript-mode-hook #'setup-tide-mode)
+
 ;; Package management
 (use-package eglot
   :custom
