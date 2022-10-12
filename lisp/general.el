@@ -18,8 +18,7 @@
 ;; Default Values
 										;(setq-default indent-tabs-mode t)  ; use spaces only if nil
 (setq-default tab-width 4) ; Assuming you want your tabs to be four spaces wide
-(set-face-attribute 'default nil :font "Droid Sans Mono-12")
-(set-fontset-font t nil "Courier New" nil 'append)
+(set-face-attribute 'default nil :font "Source Code Pro-10")
 (set-fontset-font t '(?😊 . ?😎) "Segoe UI Emoji")
 
 ;;(set-face-attribute 'default nil :height 110 :family  "Consolas")
@@ -34,8 +33,8 @@
 (global-linum-mode 1)
 ;;(require 'minimap)
 ;;(minimap-mode 1)
-(setq-default left-fringe-width  10)
-(setq-default right-fringe-width  0)
+(setq-default left-fringe-width  20)
+(setq-default right-fringe-width  20)
 (set-face-attribute 'fringe nil :background "white")
 
 ;; Initialization screen
