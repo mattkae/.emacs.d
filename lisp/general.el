@@ -53,11 +53,9 @@
 ;; Ido mode text matching
 (require 'ivy)
 (ivy-mode 1)
-(global-set-key (kbd "C-x C-f") 'counsel-find-file)
 
 ;; Tree
 (require 'neotree)
-(global-set-key (kbd "C-;") 'neotree-toggle)
 (setq neo-smart-open t)
 ;;(setq projectile-switch-project-action 'neotree-projectile-action)
 (setq neo-theme (if (display-graphic-p) 'icons 'arrow))
@@ -96,6 +94,12 @@
   (setq emojify-display-style 'unicode)
   (setq emojify-emoji-styles '(unicode))
   (bind-key* (kbd "C-c e") #'emojify-insert-emoji)) ; override binding in any mode
+
+;; Global key binds
+(bind-key* (kbd "<f2>") #'eglot-rename)
+(bind-key* (kbd "C-x C-f") 'counsel-find-file)
+(bind-key* (kbd "C-;") 'neotree-toggle)
+(bind-key* (kbd "M-F") 'projectile-grep)
 
 ;; Company mode for code completion
 (use-package company
