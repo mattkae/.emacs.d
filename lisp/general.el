@@ -98,6 +98,7 @@
 ;; Global key binds
 (bind-key* (kbd "<f2>") #'eglot-rename)
 (bind-key* (kbd "C-x C-f") 'counsel-find-file)
+(bind-key* (kbd "M-x") 'counsel-M-x)
 (bind-key* (kbd "C-;") 'neotree-toggle)
 (bind-key* (kbd "M-F") 'projectile-grep)
 
