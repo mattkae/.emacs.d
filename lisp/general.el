@@ -68,8 +68,6 @@
 (evil-define-key 'normal neotree-mode-map (kbd "A") 'neotree-stretch-toggle)
 (evil-define-key 'normal neotree-mode-map (kbd "H") 'neotree-hidden-file-toggle)
 
-(add-hook 'after-save-hook 'neotree-refresh)
-
 ;; Smooth scroll
 (setq redisplay-dont-pause t
   scroll-margin 7
@@ -101,8 +99,19 @@
 (bind-key* (kbd "C-x C-f") 'counsel-find-file)
 (bind-key* (kbd "M-x") 'counsel-M-x)
 (bind-key* (kbd "C-;") 'neotree-toggle)
-(bind-key* (kbd "s-N") 'make-empty-file)
-(bind-key* (kbd "s-D") 'make-directory)
+
+(defun create-file ()
+  (interactive)
+  (call-interactively #'make-empty-file)
+  (neotree-refresh))
+
+(bind-key* (kbd "s-n") 'create-file)
+
+(defun create-directory ()
+  (interactive)
+  (call-interactively #'make-directory)
+  (neotree-refresh))
+(bind-key* (kbd "s-N") 'create-directory)
 
 ;; Company mode for code completion
 (use-package company
