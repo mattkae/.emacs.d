@@ -45,9 +45,8 @@
 ;; Projectile for project navigation
 (require 'projectile)
 (projectile-mode +1)
-(define-key projectile-mode-map (kbd "s-q") 'projectile-command-map)
-(define-key projectile-mode-map (kbd "s-f") 'projectile-grep)
-(define-key projectile-mode-map [?\s-t] 'projectile-switch-project)
+(define-key projectile-mode-map (kbd "s-F") 'projectile-grep)
+(define-key projectile-mode-map [?\s-o] 'projectile-switch-project)
 (define-key projectile-mode-map [?\s-p] 'projectile-find-file)
 
 ;; Ido mode text matching
@@ -68,6 +67,8 @@
 (evil-define-key 'normal neotree-mode-map (kbd "p") 'neotree-previous-line)
 (evil-define-key 'normal neotree-mode-map (kbd "A") 'neotree-stretch-toggle)
 (evil-define-key 'normal neotree-mode-map (kbd "H") 'neotree-hidden-file-toggle)
+
+(add-hook 'after-save-hook 'neotree-refresh)
 
 ;; Smooth scroll
 (setq redisplay-dont-pause t
@@ -100,7 +101,8 @@
 (bind-key* (kbd "C-x C-f") 'counsel-find-file)
 (bind-key* (kbd "M-x") 'counsel-M-x)
 (bind-key* (kbd "C-;") 'neotree-toggle)
-(bind-key* (kbd "M-F") 'projectile-grep)
+(bind-key* (kbd "s-N") 'make-empty-file)
+(bind-key* (kbd "s-D") 'make-directory)
 
 ;; Company mode for code completion
 (use-package company
