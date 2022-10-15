@@ -56,6 +56,9 @@
 (require 'ivy)
 (ivy-mode 1)
 
+
+(setq-default confirm-kill-processes nil)
+
 ;; Tree
 (require 'neotree)
 (require 'evil)
@@ -180,7 +183,7 @@
                 ;;(direction . bottom)
                 ;;(dedicated . t) ;dedicated is supported in emacs27
                 (reusable-frames . visible)
-                (window-height . 0.3)))
+                (window-height . 0.2)))
 (bind-key* (kbd "M-t") 'vterm-toggle)
 
 
