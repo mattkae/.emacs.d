@@ -78,6 +78,7 @@
 (defun my-neotree-mode-hook()
 	"Set the colors of neotree to match my personal taste."
 	(setq left-fringe-width 0)
+	(setq right-fringe-width 0)
 	(face-remap-add-relative 'default :background "#f0f0f0" ))
 (add-hook 'neotree-mode-hook 'my-neotree-mode-hook)
 (setq neo-window-width 40)
@@ -195,11 +196,13 @@
 
 (defun my-vterm-mode-set-colors()
 	"Set the colors of vterm to match my personal taste."
-	(hl-line-mode -1)
+	(setq-local global-hl-line-mode nil)
+	(turn-off-evil-mode)
 	(minimap-mode -1)
 	(linum-mode -1)
 	(setq left-fringe-width  0)
 	(setq right-fringe-width  0)
+	(set-window-fringes (selected-window) 0 0 nil)
 	(face-remap-add-relative 'default '(:background "#232627"))
 	(face-remap-add-relative 'default '(:foreground"#fcfcfc"))
 	)
