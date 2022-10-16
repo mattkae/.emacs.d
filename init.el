@@ -51,6 +51,7 @@
 (require 'json)
 (require 'markdown)
 (require 'lisp)
+(require 'json)
 
 (custom-set-variables
  ;; custom-set-variables was added by Custom.
