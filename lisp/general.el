@@ -16,7 +16,7 @@
 (setq mac-shift-modifier 'meta)
 
 ;; Default Values
-(setq-default indent-tabs-mode t)  ; use spaces only if nil
+(setq-default indent-tabs-mode nil)  ; use spaces only if nil
 (setq-default tab-width 2) ; Assuming you want your tabs to be four spaces wide
 (set-face-attribute 'default nil :font "Source Code Pro-10")
 (set-fontset-font t '(?😊 . ?😎) "Segoe UI Emoji")
@@ -51,6 +51,7 @@
 (define-key projectile-mode-map (kbd "s-F") 'projectile-grep)
 (define-key projectile-mode-map [?\s-o] 'projectile-switch-project)
 (define-key projectile-mode-map [?\s-p] 'projectile-find-file)
+(add-to-list 'projectile-globally-ignored-directories "*node_modules")
 
 ;; Ido mode text matching
 (require 'ivy)
