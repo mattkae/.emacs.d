@@ -198,7 +198,6 @@
 	"Set the colors of vterm to match my personal taste."
 	(setq-local global-hl-line-mode nil)
 	(turn-off-evil-mode)
-	(minimap-mode -1)
 	(linum-mode -1)
 	(setq left-fringe-width  0)
 	(setq right-fringe-width  0)
