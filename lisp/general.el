@@ -35,7 +35,7 @@
 (minimap-mode 1)
 (setq-default minimap-window-location "right")
 (setq-default minimap-highlight-line 1)
-(setq-default minimap-update-delay 0)
+(setq-default minimap-update-delay 0.5)
 (setq-default left-fringe-width  20)
 (setq-default right-fringe-width  20)
 (set-face-attribute 'fringe nil :background "white")
