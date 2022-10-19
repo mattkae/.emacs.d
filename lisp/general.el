@@ -45,6 +45,10 @@
 (setq initial-scratch-message "")
 (setq initial-major-mode 'text-mode)
 
+;; Better undo functionality
+(require 'evil)
+(setq evil-want-fine-undo t)
+
 ;; Projectile for project navigation
 (require 'projectile)
 (projectile-mode +1)
