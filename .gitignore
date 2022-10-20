@@ -9,3 +9,4 @@ projects
 .emacs.desktop.lock
 projectile.cache
 ido.last
+transient

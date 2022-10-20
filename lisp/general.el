@@ -99,6 +99,26 @@
 (global-hl-line-mode 1)
 (set-face-background 'hl-line "gray97")
 
+;; Git
+(use-package git-gutter
+  :ensure t
+  :hook (prog-mode . git-gutter-mode)
+  :config
+  (setq git-gutter:update-interval 0.02)
+  (setq git-gutter:window-width 1)
+  (set-face-background 'git-gutter:modified "dark magenta")
+  (set-face-background 'git-gutter:deleted "tomato")
+  (set-face-background 'git-gutter:added "forest green"))
+
+(custom-set-variables
+ '(git-gutter:modified-sign "  ")
+ '(git-gutter:added-sign "++")
+ '(git-gutter:deleted-sign "--"))
+
+(use-package git-gutter-fringe
+  :ensure t)
+
+
 ;; Show flycheck always and after save
 (use-package flycheck :ensure t)
 (global-flycheck-mode)
