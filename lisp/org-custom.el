@@ -1,6 +1,7 @@
 
 ;;; Code:
 
+(require 'org)
 (defun org-custom-hook()
   "Custom org mode hook."
   (setq org-hide-emphasis-markers t)

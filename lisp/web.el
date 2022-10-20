@@ -84,6 +84,7 @@
               :test #'equal)
 
 ;; Ignore certain directories in projectile
+(require 'projectile)
 (with-eval-after-load 'projectile
     (add-to-list 'projectile-globally-ignored-directories "node_modules")
     (add-to-list 'projectile-project-root-files "package.json"))
