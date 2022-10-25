@@ -237,5 +237,9 @@
 	)
 (add-hook 'vterm-mode-hook 'my-vterm-mode-set-colors)
 
+;; Line movement
+(drag-stuff-global-mode)
+(drag-stuff-define-keys)
+
 (provide 'general)
 ;;; general.el ends here

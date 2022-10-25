@@ -5,9 +5,11 @@ Emacs configuration file
 ### General
 - Jump to symbol: `C-]` or `gd`
 - Jump back from symbol: `C-o`
-
-## Web
-- Refactor JS/TS: `F2`
+- Open project: `s-o`
+- Find file in project: `s-p`
+- Grep in project: `s-F`
+- Refactor : `F2`
+- Move line up/down: `M-<UP/DOWN>`
 
 
 ## Per-language Features
