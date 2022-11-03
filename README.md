@@ -10,6 +10,7 @@ Emacs configuration file
 - Grep in project: `s-F`
 - Refactor : `F2`
 - Move line up/down: `M-<UP/DOWN>`
+- Find references: `M-?`
 
 
 ## Per-language Features
