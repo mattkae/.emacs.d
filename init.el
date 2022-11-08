@@ -40,9 +40,6 @@
 (set-face-attribute 'region nil :background "#ffffcd")
 ;; (setq debug-on-error t) Uncomment if you would liek to debug errors!
 
-(require 'evil)
-(evil-mode 1)
-
 (require 'general)
 (require 'cpp)
 (require 'text)
