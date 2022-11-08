@@ -20,5 +20,10 @@
 (add-hook 'c-mode-common-hook 'setup-c)
 (add-hook 'c-mode-common-hook 'eglot-ensure)
 
+(defun create-cpp-class()
+  "Create a cpp class."
+  (interactive "Enter the name of the class: ")
+  )
+
 (provide 'cpp)
 ;;; cpp.el ends here
