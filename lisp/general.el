@@ -29,13 +29,20 @@
 (setq-default cursor-type 'bar)
 (blink-cursor-mode 1)
 
-;; Margin
+;; Line numbers
 (global-linum-mode 1)
+
+;; Minimap
 (require 'minimap)
 (minimap-mode 1)
 (setq-default minimap-window-location "right")
 (setq-default minimap-highlight-line 1)
 (setq-default minimap-update-delay 0.5)
+(setq-default minimap-hide-fringes 1)
+(setq-default minimap-width-fraction 0.05)
+(setq-default minimap-dedicated-window 1)
+
+;; Fringe
 (setq-default left-fringe-width  20)
 (setq-default right-fringe-width  20)
 (set-face-attribute 'fringe nil :background "white")
@@ -91,9 +98,9 @@
 	"Set the colors of neotree to match my personal taste."
 	(setq left-fringe-width 0)
 	(setq right-fringe-width 0)
-	(face-remap-add-relative 'default :background "#f0f0f0" ))
+	(face-remap-add-relative 'default :background "gray97" ))
 (add-hook 'neotree-mode-hook 'my-neotree-mode-hook)
-(setq neo-window-width 40)
+(setq neo-window-width 36)
 
 ;; Smooth scroll
 (setq redisplay-dont-pause t
