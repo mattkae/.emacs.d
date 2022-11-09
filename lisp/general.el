@@ -49,8 +49,13 @@
 ;; TODO: Evil mode is disabled for now
 ;; (require 'evil)
 ;; (setq evil-want-fine-undo t)
+
+;; Highlight todos
 (require 'hl-todo)
 (global-hl-todo-mode 1)
+
+;; Delete highlighted selection
+(delete-selection-mode 1)
 
 ;; Projectile for project navigation
 (require 'projectile)
@@ -242,7 +247,7 @@
 (defun my-vterm-mode-set-colors()
 	"Set the colors of vterm to match my personal taste."
 	(setq-local global-hl-line-mode nil)
-	(turn-off-evil-mode)
+	;(turn-off-evil-mode)
 	(linum-mode -1)
 	(setq left-fringe-width  0)
 	(setq right-fringe-width  0)
@@ -253,6 +258,7 @@
 (add-hook 'vterm-mode-hook 'my-vterm-mode-set-colors)
 
 ;; Line movement
+(require 'drag-stuff)
 (drag-stuff-global-mode)
 (drag-stuff-define-keys)
 

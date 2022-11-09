@@ -92,6 +92,7 @@
   (cl-pushnew '((js-mode typescript-mode) . ("typescript-language-server" "--stdio"))
               eglot-server-programs
               :test #'equal)
+(set-face-background 'eglot-highlight-symbol-face "lemon chiffon")
 
 ;; Ignore certain directories in projectile
 (require 'projectile)
