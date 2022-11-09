@@ -142,6 +142,7 @@
 (bind-key* (kbd "C-x C-f") 'counsel-find-file)
 (bind-key* (kbd "M-x") 'counsel-M-x)
 (bind-key* (kbd "C-;") 'neotree-toggle)
+(bind-key* (kbd "M-.") 'xref-find-definitions)
 
 (defun my-create-file (filename)
   "Create a file and refresh neotree.  FILENAME File to create."
