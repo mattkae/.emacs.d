@@ -49,6 +49,8 @@
 ;; TODO: Evil mode is disabled for now
 ;; (require 'evil)
 ;; (setq evil-want-fine-undo t)
+(require 'hl-todo)
+(global-hl-todo-mode 1)
 
 ;; Projectile for project navigation
 (require 'projectile)
