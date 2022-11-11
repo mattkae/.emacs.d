@@ -45,7 +45,6 @@
 ;; Fringe
 (setq-default left-fringe-width  20)
 (setq-default right-fringe-width  20)
-(set-face-attribute 'fringe nil :background "white")
 
 ;; Initialization screen
 (setq inhibit-splash-screen t)
@@ -98,7 +97,7 @@
 	"Set the colors of neotree to match my personal taste."
 	(setq left-fringe-width 0)
 	(setq right-fringe-width 0)
-	(face-remap-add-relative 'default :background "gray97" ))
+  )
 (add-hook 'neotree-mode-hook 'my-neotree-mode-hook)
 (setq neo-window-width 36)
 
@@ -111,7 +110,7 @@
 
 ;; Line highlighting
 (global-hl-line-mode 1)
-(set-face-background 'hl-line "gray97")
+
 
 ;; Git
 (use-package git-gutter
