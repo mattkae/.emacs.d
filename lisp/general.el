@@ -236,7 +236,7 @@
   (eglot-autoshutdown t)
   :ensure t
   :defer 3)
-(set-face-background 'eglot-highlight-symbol-face "lemon chiffon")
+;(set-face-background 'eglot-highlight-symbol-face "lemon chiffon")
 
 ;; Vterm
 (require 'vterm)
