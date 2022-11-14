@@ -3,6 +3,9 @@ Emacs configuration file
 
 ## Keybinds
 ### General
+- Copy: `M-w`
+- Cut: `C-w`
+- Paste: `C-y`
 - Jump to symbol: `C-]` or `gd`
 - Jump back from symbol: `C-o`
 - Open project: `s-o`
