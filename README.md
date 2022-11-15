@@ -14,6 +14,7 @@ Emacs configuration file
 - Refactor : `F2`
 - Move line up/down: `M-<UP/DOWN>`
 - Find references: `M-?`
+- Kill buffer: `C-x k`
 
 
 ## Per-language Features
