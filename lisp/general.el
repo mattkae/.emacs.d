@@ -109,6 +109,11 @@
 
 ;; Line highlighting
 (global-hl-line-mode 1)
+(set-face-background 'hl-line "unspecified")
+(set-face-attribute 'hl-line nil
+                    :box '(:line-width -1
+                           :color "gray35"
+                           :style nil))
 
 
 ;; Git
