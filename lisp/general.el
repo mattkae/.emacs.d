@@ -35,6 +35,9 @@
 ;; Line numbers
 (global-linum-mode 1)
 
+;; Smart parentheses
+(smartparens-global-mode 1)
+
 ;; Minimap
 (require 'minimap)
 (minimap-mode 1)
@@ -250,7 +253,14 @@
   (eglot-autoshutdown t)
   :ensure t
   :defer 3)
-;(set-face-background 'eglot-highlight-symbol-face "lemon chiffon")
+
+
+(use-package eldoc-box
+  :ensure t
+  :defer t)
+
+(eldoc-box-hover-at-point-mode 1)
+(add-hook 'eglot-managed-mode-hook #'eldoc-box-hover-at-point-mode t)
 
 ;; Vterm
 (require 'vterm)
