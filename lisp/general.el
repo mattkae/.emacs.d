@@ -235,6 +235,15 @@
         )
   )
 
+(use-package company-quickhelp
+  :ensure t
+  :defer t
+  :init (company-quickhelp-mode 1)
+  :config
+  (setq company-quickhelp-delay 0
+        )
+  )
+
 ;; Eglot
 (use-package eglot
   :custom
