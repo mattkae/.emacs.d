@@ -98,7 +98,6 @@
 ;; (evil-define-key 'normal neotree-mode-map (kbd "p") 'neotree-previous-line)
 ;; (evil-define-key 'normal neotree-mode-map (kbd "A") 'neotree-stretch-toggle)
 ;; (evil-define-key 'normal neotree-mode-map (kbd "H") 'neotree-hidden-file-toggle)
-
 (defun my-neotree-mode-hook()
 	"Set the colors of neotree to match my personal taste."
 	(setq left-fringe-width 0)
@@ -259,7 +258,7 @@
   :ensure t
   :defer t)
 
-(eldoc-box-hover-at-point-mode 1)
+(add-hook 'emacs-lisp-mode-hook #'eldoc-box-hover-at-point-mode t)
 (add-hook 'eglot-managed-mode-hook #'eldoc-box-hover-at-point-mode t)
 
 ;; Vterm

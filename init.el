@@ -50,6 +50,7 @@
 (require 'lisp)
 (require 'json)
 (require 'python-custom)
+(require 'vc-annotate-lens-mode)
 
 (custom-set-variables
  ;; custom-set-variables was added by Custom.
