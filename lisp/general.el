@@ -18,6 +18,9 @@
 (tool-bar-mode -1)
 (setq mac-shift-modifier 'meta)
 
+;; Tab mode
+(global-tab-line-mode t)
+
 ;; Default Values
 (setq-default indent-tabs-mode nil)  ; use spaces only if nil
 (setq-default tab-width 2) ; Assuming you want your tabs to be four spaces wide
@@ -161,6 +164,7 @@
 (bind-key* (kbd "C-;") 'neotree-toggle)
 (bind-key* (kbd "M-.") 'xref-find-definitions)
 (bind-key* (kbd "C-x k") 'kill-this-buffer)
+(bind-key* (kbd "C-x b") 'electric-buffer-list)
 
 (defun my-create-file (filename)
   "Create a file and refresh neotree.  FILENAME File to create."
