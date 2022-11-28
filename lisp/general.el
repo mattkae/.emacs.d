@@ -21,6 +21,13 @@
 ;; Tab mode
 (global-tab-line-mode t)
 
+;; Ability to fold regions
+(add-hook 'javascript-mode-hook (lambda () (hs-minor-mode 1)))
+(add-hook 'typescript-mode-hook (lambda () (hs-minor-mode 1)))
+(add-hook 'c-mode-hook (lambda () (hs-minor-mode 1)))
+(add-hook 'python-mode-hook (lambda () (hs-minor-mode 1)))
+(add-hook 'emacs-lisp-mode-hook (lambda () (hs-minor-mode 1)))
+
 ;; Default Values
 (setq-default indent-tabs-mode nil)  ; use spaces only if nil
 (setq-default tab-width 2) ; Assuming you want your tabs to be four spaces wide
