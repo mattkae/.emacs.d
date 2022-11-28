@@ -298,5 +298,12 @@
 (drag-stuff-global-mode)
 (drag-stuff-define-keys)
 
+;; Copy the entire buffer.
+(defun my-copy-all ()
+    "Copy entire buffer to clipboard."
+    (interactive)
+    (clipboard-kill-ring-save (point-min) (point-max)))
+
+
 (provide 'general)
 ;;; general.el ends here
