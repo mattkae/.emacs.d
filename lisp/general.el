@@ -261,8 +261,9 @@
 (use-package eglot
   :custom
   (eglot-autoshutdown t)
-  :ensure t
-  :defer 3)
+  :ensure t)
+
+(set-face-underline 'eglot-highlight-symbol-face t)
 
 
 (use-package eldoc-box
@@ -271,6 +272,17 @@
 
 (add-hook 'emacs-lisp-mode-hook #'eldoc-box-hover-at-point-mode t)
 (add-hook 'eglot-managed-mode-hook #'eldoc-box-hover-at-point-mode t)
+
+(use-package tree-sitter
+  :ensure t
+  :defer t)
+
+(use-package tree-sitter-langs
+  :ensure t
+  :defer t)
+
+(global-tree-sitter-mode)
+(add-hook 'tree-sitter-after-on-hook #'tree-sitter-hl-mode)
 
 ;; Vterm
 (require 'vterm)
