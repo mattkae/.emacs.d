@@ -71,5 +71,9 @@
 
 (add-hook 'org-mode-hook 'org-custom-hook)
 
+(use-package org-modern
+  :config
+  (add-hook 'org-mode-hook #'org-modern-mode))
+
 (provide 'org-custom)
 ;;; org-custom.el ends here
