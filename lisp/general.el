@@ -21,6 +21,11 @@
 (tool-bar-mode -1)
 (setq mac-shift-modifier 'meta)
 
+;; Scroll
+(pixel-scroll-mode 1)
+(setq scroll-preserve-screen-position 1)
+(setq scroll-conservatively 100)
+
 ;; Tab mode
 (global-tab-line-mode t)
 

@@ -52,8 +52,8 @@
   (org-indent-mode 1)
   (visual-line-mode 1)
 
-  (setq org-blank-before-new-entry (quote ((heading . nil)
-                                           (plain-list-item . nil))))
+  ;; (setq org-blank-before-new-entry (quote ((heading . nil)
+  ;;                                          (plain-list-item . nil))))
 
   (require 'flyspell)
   (flyspell-mode 1)
@@ -67,13 +67,14 @@
 	  '((sequence "TODO" "PROGRESS" "VERIFY" "|" "DONE" "ABANDONED")))
 
 (setq org-todo-keyword-faces
-	  '(("TODO" . "RED") ("PROGRESS" . "royal blue") ("VERIFY" . "#E0A526") ("ABANDONED" . "light gray") ("DONE" . "dark green")))
+	    '(("TODO" . (:foreground "RED"))
+        ("PROGRESS" . "royal blue")
+        ("VERIFY" . "#E0A526")
+        ("ABANDONED" . "light gray")
+        ("DONE" . "dark green"))
+      )
 
 (add-hook 'org-mode-hook 'org-custom-hook)
-
-(use-package org-modern
-  :config
-  (add-hook 'org-mode-hook #'org-modern-mode))
 
 (provide 'org-custom)
 ;;; org-custom.el ends here
