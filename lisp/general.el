@@ -79,9 +79,9 @@
 (setq-default right-fringe-width  20)
 
 ;; Initialization screen
-(setq inhibit-splash-screen t)
-(setq initial-scratch-message "")
-(setq initial-major-mode 'text-mode)
+;(setq inhibit-splash-screen t)
+;(setq initial-scratch-message "")
+;(setq initial-major-mode 'text-mode)
 
 ;; Better undo functionality
 ;; TODO: Evil mode is disabled for now
