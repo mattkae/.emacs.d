@@ -256,7 +256,7 @@
         company-show-quick-access       t
         company-tooltip-limit           20
         company-dabbrev-downcase        nil
-        company-backends                '((company-capf company-gtags company-elisp)) ; TODO: do i need company-irony here
+        company-backends                '((company-capf company-gtags company-elisp company-css)) ; TODO: do i need company-irony here
         company-vscode-light-icons-margin 1
         )
   )
@@ -284,6 +284,7 @@
   :defer t)
 
 (add-hook 'emacs-lisp-mode-hook #'eldoc-box-hover-at-point-mode t)
+(add-hook 'css-mode-hook #'eldoc-box-hover-at-point-mode t)
 (add-hook 'eglot-managed-mode-hook #'eldoc-box-hover-at-point-mode t)
 
 (use-package tree-sitter
