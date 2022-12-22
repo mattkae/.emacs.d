@@ -48,13 +48,6 @@
 ;; Line numbers
 (global-linum-mode 1)
 
-;; Smart parentheses
-(smartparens-global-mode 1)
-(with-eval-after-load 'smartparens
-  (sp-with-modes
-      '(c++-mode c-mode javascript-mode typescript-mode python-mode)
-    (sp-local-pair "{" nil :post-handlers '(:add ("||\n[i]" "RET")))))
-
 ;; Show number of matches
 (setq isearch-lazy-highlight t)
 (setq isearch-lazy-count t)

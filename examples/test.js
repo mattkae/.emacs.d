@@ -16,7 +16,7 @@ class MyBigClass {
   constructor(pValue) {
     this.mValue = pValue;
   }
-
+  
   getValue() {
     return this.mValue;
   }
