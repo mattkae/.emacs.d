@@ -48,7 +48,7 @@
 (require 'doom-themes)
 (load-theme 'modus-operandi t)
 (doom-themes-org-config)
-;; (setq debug-on-error t) Uncomment if you would like to debug errors!
+; (setq debug-on-error t) ; Uncomment if you would like to debug errors!
 
 (require 'general)
 (require 'cpp)

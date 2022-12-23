@@ -12,6 +12,9 @@
   kept-old-versions 2
   version-control t)
 
+;; Initial major mode
+(setq initial-major-mode 'text-mode)
+
 ;; Auto revert mode to reload disk
 (global-auto-revert-mode 1)
 
@@ -26,7 +29,7 @@
   (interactive)
   (load-file user-init-file))
 
-(global-set-key (kbd "C-c C-l") 'reload-init-file) 
+(global-set-key (kbd "C-c C-l") 'reload-init-file)
 
 ;; Tab mode
 (global-tab-line-mode t)
@@ -104,7 +107,7 @@
 ;; Ido mode text matching
 (require 'ivy)
 (ivy-mode 1)
-(setcdr (assoc 'counsel-M-x ivy-initial-inputs-alist) "") ;; Start the searc buffer empty
+(setq ivy-initial-inputs-alist nil)
 
 ;; Don't ask to kill when we have an open line number
 (setq-default confirm-kill-processes nil)
