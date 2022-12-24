@@ -56,7 +56,7 @@
 (blink-cursor-mode 1)
 
 ;; Line numbers
-(global-linum-mode 1)
+(global-display-line-numbers-mode 1)
 
 ;; Show number of matches
 (setq isearch-lazy-highlight t)
@@ -252,14 +252,12 @@
   :defer t
   :init (add-hook 'after-init-hook 'global-company-mode)
   :config
-  ;; (use-package company-irony :ensure t :defer t) TODO: Do I need irony?
-  (setq company-idle-delay              0
+  (setq company-idle-delay              0.3
         company-minimum-prefix-length   2
         company-show-quick-access       t
         company-tooltip-limit           20
         company-dabbrev-downcase        nil
-        company-backends                '((company-capf company-gtags company-elisp company-css)) ; TODO: do i need company-irony here
-        company-vscode-light-icons-margin 1
+        company-backends                '((company-capf company-gtags company-elisp company-css))
         )
   )
 
@@ -336,7 +334,7 @@
 	"Set the colors of vterm to match my personal taste."
 	(setq-local global-hl-line-mode nil)
 	;(turn-off-evil-mode)
-	(linum-mode -1)
+	(display-line-numbers-mode -1)
 	(setq left-fringe-width  0)
 	(setq right-fringe-width  0)
 	(set-window-fringes (selected-window) 0 0 nil)
