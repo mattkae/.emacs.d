@@ -101,6 +101,13 @@
 ;; Don't ask to kill when we have an open line number
 (setq-default confirm-kill-processes nil)
 
+;; Highlight indentation lines
+(use-package highlight-indent-guides
+  :config
+  (add-hook 'prog-mode-hook 'highlight-indent-guides-mode)
+  (setq highlight-indent-guides-method 'character)
+  )
+
 ;; Tree
 (require 'neotree)
 (setq neo-smart-open t)
@@ -336,6 +343,11 @@
     "Copy entire buffer to clipboard."
     (interactive)
     (clipboard-kill-ring-save (point-min) (point-max)))
+
+(use-package flycheck
+  :config
+  (setq flycheck-check-syntax-automatically '(save mode-enable))
+  '(flycheck-idle-change-delay 1))
 
 
 (provide 'general)
