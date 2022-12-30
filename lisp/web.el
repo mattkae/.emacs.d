@@ -30,7 +30,7 @@
 ;; TypeScript
 (add-to-list 'auto-mode-alist '("\\.tsx\\'" . web-mode))
 
-;; Eslint through Flycheck.
+
 (require 'flycheck)
 (setq-default flycheck-disabled-checkers
 							(append flycheck-disabled-checkers
@@ -40,8 +40,8 @@
 											'(json-jsonlist)))
 (flycheck-add-mode 'javascript-eslint 'js-mode)
 (flycheck-add-mode 'typescript-tslint 'typescript-mode)
-; use local eslint from node_modules before global
-; http://emacs.stackexchange.com/questions/21205/flycheck-with-file-relative-eslint-executable
+(add-hook 'js-mode-hook 'flycheck-mode)
+(add-hook 'typescript-mode-hook 'flycheck-mode)
 (defun my-use-eslint-from-node-modules ()
 	"Use eslint from local node_modules instead of globally."
   (let* ((root (locate-dominating-file
@@ -53,6 +53,9 @@
     (when (and eslint (file-executable-p eslint))
       (setq-local flycheck-javascript-eslint-executable eslint))))
 (add-hook 'flycheck-mode-hook #'my-use-eslint-from-node-modules)
+
+; use local eslint from node_modules before global
+; http://emacs.stackexchange.com/questions/21205/flycheck-with-file-relative-eslint-executable
 
 ;; Package management
 (require 'eglot)

@@ -1,4 +1,3 @@
-
 ;;; Code:
 
 ;; Backup files
@@ -79,9 +78,9 @@
 (setq-default right-fringe-width  20)
 
 ;; Initialization screen
-;(setq inhibit-splash-screen t)
-;(setq initial-scratch-message "")
-;(setq initial-major-mode 'text-mode)
+(setq inhibit-splash-screen t)
+(setq initial-scratch-message "* Scratch")
+(setq initial-major-mode 'org-mode)
 
 ;; Better undo functionality
 ;; TODO: Evil mode is disabled for now
@@ -101,8 +100,10 @@
 (define-key projectile-mode-map (kbd "s-F") 'projectile-grep)
 (define-key projectile-mode-map [?\s-o] 'projectile-switch-project)
 (define-key projectile-mode-map [?\s-p] 'projectile-find-file)
-(add-to-list 'projectile-globally-ignored-directories "*node_modules")
-(setq projectile-indexing-method 'alien)
+;(setq projectile-indexing-method 'alien)
+(setq projectile-indexing-method 'native)
+(setq projectile-enable-caching t)
+(add-to-list 'projectile-globally-ignored-directories "node_modules")
 
 ;; Ido mode text matching
 (require 'ivy)
@@ -161,12 +162,6 @@
 
 (use-package git-gutter-fringe
   :ensure t)
-
-
-;; Show flycheck always and after save
-;(use-package flycheck :ensure t)
-;(global-flycheck-mode)
-                                        ;(add-hook 'after-init-hook #'global-flycheck-mode)
 
 ;; Emojis
 (use-package emojify
