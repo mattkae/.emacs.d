@@ -47,8 +47,10 @@
 
   (variable-pitch-mode 1)
 
-  (require 'org-bullets)
-  (org-bullets-mode 1)
+  (use-package org-bullets
+    :config
+    (org-bullets-mode 1)
+    )
   (org-indent-mode 1)
   (visual-line-mode 1)
 
