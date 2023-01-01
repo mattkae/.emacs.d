@@ -145,18 +145,14 @@
   :hook (prog-mode . git-gutter-mode)
   :config
   (setq git-gutter:update-interval 0.02)
-  (setq git-gutter:window-width 1)
-  (set-face-background 'git-gutter:modified "dark magenta")
-  (set-face-background 'git-gutter:deleted "tomato")
-  (set-face-background 'git-gutter:added "forest green"))
-
-(custom-set-variables
- '(git-gutter:modified-sign "  ")
- '(git-gutter:added-sign "++")
- '(git-gutter:deleted-sign "--"))
+  (setq git-gutter:window-width 1))
 
 (use-package git-gutter-fringe
-  :ensure t)
+  :ensure t
+  :config
+  (define-fringe-bitmap 'git-gutter-fr:added [224] nil nil '(center repeated))
+  (define-fringe-bitmap 'git-gutter-fr:modified [224] nil nil '(center repeated))
+  (define-fringe-bitmap 'git-gutter-fr:deleted [128 192 224 240] nil nil 'bottom))
 
 ;; Emojis
 (use-package emojify
@@ -247,7 +243,7 @@
         company-show-quick-access       t
         company-tooltip-limit           20
         company-dabbrev-downcase        nil
-        company-backends                '((company-capf company-gtags company-elisp company-css))
+        company-backends                '((company-capf company-gtags company-elisp company-css company-dabbrev))
         )
   )
 
