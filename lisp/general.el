@@ -240,9 +240,7 @@
   :config
   (setq company-idle-delay              0.3
         company-minimum-prefix-length   2
-        company-show-quick-access       t
         company-tooltip-limit           20
-        company-dabbrev-downcase        nil
         company-backends                '((company-capf company-gtags company-elisp company-css company-dabbrev))
         )
   )
@@ -269,9 +267,9 @@
   :ensure t
   :defer t)
 
-(add-hook 'emacs-lisp-mode-hook #'eldoc-box-hover-at-point-mode t)
-(add-hook 'css-mode-hook #'eldoc-box-hover-at-point-mode t)
-(add-hook 'eglot-managed-mode-hook #'eldoc-box-hover-at-point-mode t)
+(add-hook 'emacs-lisp-mode-hook #'eldoc-box-hover-mode t)
+(add-hook 'css-mode-hook #'eldoc-box-hover-mode t)
+(add-hook 'eglot-managed-mode-hook #'eldoc-box-hover-mode t)
 
 (use-package tree-sitter
   :ensure t
