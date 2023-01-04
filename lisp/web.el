@@ -28,7 +28,20 @@
 (push '("\\.js[x]?\\'" . javascript-mode) auto-mode-alist)
 
 ;; TypeScript
-(add-to-list 'auto-mode-alist '("\\.tsx\\'" . web-mode))
+(use-package tree-sitter-langs
+  :config
+  (tree-sitter-require 'tsx)
+  (add-to-list 'tree-sitter-major-mode-language-alist '(typescript-tsx-mode . tsx))
+  )
+(use-package typescript-mode
+  :mode "\.ts\'"
+  :config (setq typescript-indent-level 2)
+  :init
+  (define-derived-mode typescript-tsx-mode typescript-mode "TypeScript[tsx]")
+  (add-to-list 'auto-mode-alist '("\\.tsx\\'" . typescript-tsx-mode))
+  )
+
+
 
 
 (require 'flycheck)

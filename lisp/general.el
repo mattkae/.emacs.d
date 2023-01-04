@@ -81,6 +81,7 @@
 
 ;; I am using the helm package, of course
 (use-package helm)
+(helm-mode 1)
 
 ;; Projectile for project navigation
 (use-package projectile)
@@ -167,9 +168,9 @@
 ;; Global key binds
 (require 'eglot)
 (bind-key* (kbd "<f2>") #'eglot-rename)
-(bind-key* (kbd "C-x C-f") 'counsel-find-file)
-(bind-key* (kbd "M-x") 'counsel-M-x)
-(bind-key* (kbd "C-;") 'neotree-toggle)
+(bind-key* (kbd "C-x C-f") 'helm-find-files)
+;(bind-key* (kbd "C-s") 'helm-do-grep-ag)
+(bind-key* (kbd "M-x") 'helm-M-x)
 (bind-key* (kbd "M-.") 'xref-find-definitions)
 (bind-key* (kbd "C-x k") 'kill-this-buffer)
 (bind-key* (kbd "C-x b") 'electric-buffer-list)
