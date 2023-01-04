@@ -50,7 +50,6 @@
 (require 'text)
 (require 'org-custom)
 (require 'web)
-(require 'json)
 (require 'markdown)
 (require 'lisp)
 (require 'json)
