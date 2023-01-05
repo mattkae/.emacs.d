@@ -174,6 +174,7 @@
 (bind-key* (kbd "M-.") 'xref-find-definitions)
 (bind-key* (kbd "C-x k") 'kill-this-buffer)
 (bind-key* (kbd "C-x b") 'electric-buffer-list)
+(bind-key* (kbd "C-;") 'neotree-toggle)
 
 (defun my-create-file (filename)
   "Create a file and refresh neotree.  FILENAME File to create."
