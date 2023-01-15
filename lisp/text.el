@@ -2,15 +2,25 @@
 ;;; Code:
 (defun setup-text-mode ()
   "Disable word wrap in text mode."
+  ;(perfect-margin-mode 1)
   (setq word-wrap t)
   (require 'flyspell)
   (flyspell-mode 1)
-)
+  (set-face-attribute 'hl-line nil
+                      :box nil)
+  (display-line-numbers-mode -1)
+  )
+
+(use-package perfect-margin
+  :ensure t
+  :config
+  (add-hook 'text-mode-hook 'perfect-margin-mode))
 
 (add-hook 'text-mode-hook 'setup-text-mode)
 (require 'ispell)
 (setq ispell-program-name (executable-find "hunspell")
       ispell-dictionary "en_US")
+
 
 (provide 'text)
 ;;; text.el ends here
