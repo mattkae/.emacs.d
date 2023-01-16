@@ -246,13 +246,13 @@
 (set-face-underline 'eglot-highlight-symbol-face t)
 
 
-(use-package eldoc-box
-  :ensure t
-  :defer t)
+;; (use-package eldoc-box
+;;   :ensure t
+;;   :defer t)
 
-(add-hook 'emacs-lisp-mode-hook #'eldoc-box-hover-mode t)
-(add-hook 'css-mode-hook #'eldoc-box-hover-mode t)
-(add-hook 'eglot-managed-mode-hook #'eldoc-box-hover-mode t)
+;; (add-hook 'emacs-lisp-mode-hook #'eldoc-box-hover-mode t)
+;; (add-hook 'css-mode-hook #'eldoc-box-hover-mode t)
+;; (add-hook 'eglot-managed-mode-hook #'eldoc-box-hover-mode t)
 
 (use-package tree-sitter
   :ensure t
