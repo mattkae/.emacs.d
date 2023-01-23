@@ -12,10 +12,7 @@
   ;; (electric-indent-mode 0)
   )
 
-; TODO: I am not the bigest fan of cmake-ide any more. Let's see how easy that is.
-;(require 'cmake-ide)
 (require 'eglot)
-															;(cmake-ide-setup)
 
 (add-hook 'c-mode-common-hook 'setup-c)
 (add-hook 'c-mode-common-hook 'eglot-ensure)

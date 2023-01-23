@@ -19,6 +19,7 @@
            )
   (my-web-mode-colors)
   )
+(add-to-list 'auto-mode-alist '("\\.html?\\'" . web-mode))
 (setq-default js-indent-level 2)
 
 (require 'flycheck)
