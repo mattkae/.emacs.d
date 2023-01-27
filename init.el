@@ -40,7 +40,7 @@
 
 ;; Theme
 (require 'doom-themes)
-(load-theme 'doom-one t)
+(load-theme 'doom-one-light t)
 (doom-themes-org-config)
 ; (setq debug-on-error t) ; Uncomment if you would like to debug errors!
 

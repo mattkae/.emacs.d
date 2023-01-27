@@ -43,7 +43,7 @@
 ;; Default Values
 (setq-default indent-tabs-mode nil)  ; use spaces only if nil
 (setq-default tab-width 2) ; Assuming you want your tabs to be four spaces wide
-(set-face-attribute 'default nil :font "Source Code Pro-10")
+(set-face-attribute 'default nil :font "Source Code Pro-12")
 (set-fontset-font t '(?😊 . ?😎) "Segoe UI Emoji")
 
 ;;(set-face-attribute 'default nil :height 110 :family  "Consolas")
@@ -128,7 +128,7 @@
 (set-face-background 'hl-line "unspecified")
 (set-face-attribute 'hl-line nil
                     :box '(:line-width -1
-                           :color "gray35"
+                           :color "gray90"
                            :style nil))
 
 
