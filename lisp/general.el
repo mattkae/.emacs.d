@@ -80,8 +80,14 @@
 (delete-selection-mode 1)
 
 ;; I am using the helm package, of course
-(use-package helm)
+(use-package helm
+  :ensure t)
 (helm-mode 1)
+
+(use-package helm-posframe
+  :ensure t
+  :config
+  (helm-posframe-enable))
 
 ;; Projectile for project navigation
 (use-package projectile)
@@ -160,7 +166,7 @@
 ;; Global key binds
 (require 'eglot)
 (bind-key* (kbd "<f2>") #'eglot-rename)
-(bind-key* (kbd "C-x C-f") 'helm-find-files)
+;(bind-key* (kbd "C-x C-f") 'helm-find-files)
 ;(bind-key* (kbd "C-s") 'helm-do-grep-ag)
 (bind-key* (kbd "M-x") 'helm-M-x)
 (bind-key* (kbd "M-.") 'xref-find-definitions)
@@ -221,7 +227,7 @@
   :defer t
   :init (add-hook 'after-init-hook 'global-company-mode)
   :config
-  (setq company-idle-delay              0.3
+  (setq company-idle-delay              0.1
         company-minimum-prefix-length   2
         company-tooltip-limit           20
         company-backends                '((company-capf company-gtags company-elisp company-css company-dabbrev))
