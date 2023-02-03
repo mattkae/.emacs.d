@@ -8,6 +8,7 @@
   (flyspell-mode 1)
   (set-face-attribute 'hl-line nil
                       :box nil)
+  (set-face-attribute 'flyspell-incorrect-face nil :foreground nil :weight 'normal :underline '(:color "red" :style wave))
   (display-line-numbers-mode -1)
   )
 
