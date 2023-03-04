@@ -8,7 +8,9 @@
   :mode (("README\\.md\\'" . gfm-mode)
          ("\\.md\\'" . markdown-mode)
          ("\\.markdown\\'" . markdown-mode))
-  :init (setq markdown-command "pandoc"))
+  :init (setq markdown-command "pandoc")
+  :config
+  (setq markdown-fontify-code-blocks-natively t))
 
 (provide 'markdown)
 ;;; markdown.el ends here

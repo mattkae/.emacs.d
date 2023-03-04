@@ -16,6 +16,8 @@ Emacs configuration file
 - Find references: `M-?`
 - Kill buffer: `C-x k`
 
+## Fonts
+- We use the `monaco` font that can be found in your repository.
 
 ## Per-language Features
 
