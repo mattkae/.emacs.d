@@ -83,7 +83,8 @@
   :config
   (setq org-alert-interval 300
       org-alert-notify-cutoff 10
-      org-alert-notify-after-event-cutoff 10))
+      org-alert-notify-after-event-cutoff 10
+      alert-default-style 'libnotify))
 
 (provide 'org-custom)
 ;;; org-custom.el ends here
