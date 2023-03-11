@@ -22,17 +22,20 @@
 (add-to-list 'auto-mode-alist '("\\.html?\\'" . web-mode))
 (setq-default js-indent-level 2)
 
-(require 'flycheck)
-(setq-default flycheck-disabled-checkers
-							(append flycheck-disabled-checkers
-											'(javascript-jshint)))
-(setq-default flycheck-disabled-checkers
-							(append flycheck-disabled-checkers
-											'(json-jsonlist)))
-(flycheck-add-mode 'javascript-eslint 'js-mode)
-(flycheck-add-mode 'typescript-tslint 'typescript-mode)
-(add-hook 'js-mode-hook 'flycheck-mode)
-(add-hook 'typescript-mode-hook 'flycheck-mode)
+(use-package flycheck
+  :ensure t
+  :config
+  (setq-default flycheck-disabled-checkers
+							  (append flycheck-disabled-checkers
+											  '(javascript-jshint)))
+  (setq-default flycheck-disabled-checkers
+							  (append flycheck-disabled-checkers
+											  '(json-jsonlist)))
+  (flycheck-add-mode 'javascript-eslint 'js-mode)
+  (flycheck-add-mode 'typescript-tslint 'typescript-mode)
+  (add-hook 'js-mode-hook 'flycheck-mode)
+  (add-hook 'typescript-mode-hook 'flycheck-mode)
+  )
 
 ;; TSX
 (use-package tree-sitter-langs
@@ -61,30 +64,29 @@
 (add-hook 'flycheck-mode-hook #'my-use-eslint-from-node-modules)
 
 ;; Package management
-(require 'eglot)
+(use-package eglot
+  :config
+  (add-hook 'js-mode-hook 'js-eglot-ensure)
+  (add-hook 'typescript-mode-hook 'eglot-ensure)
+  (add-hook 'typescript-tsx-mode-hook 'eglot-ensure)
+  (add-to-list 'eglot-server-programs '(js-mode . ("typescript-language-server" "--stdio")))
+  (add-to-list 'eglot-server-programs '(typescript-mode . ("typescript-language-server" "--stdio")))
+  (add-to-list 'eglot-server-programs '(typescript-tsx-mode . ("typescript-language-server" "--stdio")))
+  )
 (defun js-eglot-ensure()
   "Ensure eglot mode, unless we are in json mode"
   (when (string= (file-name-extension buffer-file-name) "js")
     (eglot-ensure))
   )
-(add-hook 'js-mode-hook 'js-eglot-ensure)
-(add-hook 'typescript-mode-hook 'eglot-ensure)
-(add-hook 'typescript-tsx-mode-hook 'eglot-ensure)
-(add-to-list 'eglot-server-programs '(js-mode . ("typescript-language-server" "--stdio")))
-(add-to-list 'eglot-server-programs '(typescript-mode . ("typescript-language-server" "--stdio")))
-(add-to-list 'eglot-server-programs '(typescript-tsx-mode . ("typescript-language-server" "--stdio")))
-
-;; Ignore certain directories in projectile
-(require 'projectile)
-(with-eval-after-load 'projectile
-    (add-to-list 'projectile-globally-ignored-directories "node_modules")
-    (add-to-list 'projectile-project-root-files "package.json"))
 
 ;; CSS eldoc
 (use-package css-eldoc
-  :commands turn-on-css-eldoc)
+  :ensure t
+  :commands turn-on-css-eldoc
+  :config
+  (add-hook 'css-mode-hook 'turn-on-css-eldoc)
+  )
 
-(add-hook 'css-mode-hook 'turn-on-css-eldoc)
 
 (provide 'web)
 ;;; web.el ends here

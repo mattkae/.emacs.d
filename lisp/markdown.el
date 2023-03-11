@@ -4,6 +4,7 @@
   "Use the markdown-mode package to provide 'markdown-mode on-demand."
   t)
 (use-package markdown-mode
+  :ensure t
   :commands (markdown-mode gfm-mode)
   :mode (("README\\.md\\'" . gfm-mode)
          ("\\.md\\'" . markdown-mode)

@@ -10,11 +10,9 @@
                              (0 (prog1 () (compose-region (match-beginning 1) (match-end 1) "•"))))))
 
   (let* ((variable-tuple
-          (cond ((x-list-fonts "Source Sans Pro") '(:font "Source Sans Pro"))
-                ((x-list-fonts "Lucida Grande")   '(:font "Lucida Grande"))
-                ((x-list-fonts "Verdana")         '(:font "Verdana"))
-                ((x-family-fonts "Sans Serif")    '(:family "Sans Serif"))
-                (nil (warn "Cannot find a Sans Serif Font.  Install Source Sans Pro."))))
+          (cond ((x-list-fonts "Iosevka")   '(:font "Iosevka"))
+                ((x-list-fonts "Monaco")   '(:font "Monaco"))
+                ((x-list-fonts "Source Sans Pro") '(:font "Source Sans Pro"))))
          (base-font-color     (face-foreground 'default nil 'default))
          (headline           `(:inherit default :weight normal :foreground ,base-font-color)))
 
@@ -62,7 +60,7 @@
 )
 
 (custom-set-variables
-   '(org-directory "~/Documents/org")
+   '(org-directory "~/OrgRoam")
    '(org-agenda-files (list org-directory)))
 
 (setq org-todo-keywords
@@ -85,6 +83,17 @@
       org-alert-notify-cutoff 10
       org-alert-notify-after-event-cutoff 10
       alert-default-style 'libnotify))
+
+(use-package org-roam
+  :ensure t
+  :custom
+  (org-roam-directory "~/OrgRoam")
+  :bind (("C-c n l" . org-roam-buffer-toggle)
+         ("C-c n f" . org-roam-node-find)
+         ("C-c n i" . org-roam-node-insert))
+  :config
+  (org-roam-setup)
+  )
 
 (provide 'org-custom)
 ;;; org-custom.el ends here

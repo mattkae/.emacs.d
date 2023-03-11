@@ -1,4 +1,16 @@
+#+TITLE: Org Mode Test
+
 * Org
 - Hello world
 - This is my list
-** TODO 
+** TODO This is a TODO entry
+
+#+BEGIN_SRC js
+
+  function x() {
+    const y = 10;
+    return y;
+  }
+
+#+END_SRC
+

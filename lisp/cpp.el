@@ -12,10 +12,13 @@
   ;; (electric-indent-mode 0)
   )
 
-(require 'eglot)
+(use-package eglot
+  :ensure t
+  :config
+  (add-hook 'c-mode-common-hook 'eglot-ensure)
+  )
 
 (add-hook 'c-mode-common-hook 'setup-c)
-(add-hook 'c-mode-common-hook 'eglot-ensure)
 
 (defun create-cpp-class()
   "Create a cpp class."

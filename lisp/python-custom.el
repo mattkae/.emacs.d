@@ -1,6 +1,7 @@
 
 ;;; Code:
-(require 'python)
+(use-package python
+  :ensure t)
 (use-package eglot
   :ensure t
   :config

@@ -4,11 +4,6 @@
   "Disable word wrap in text mode."
   ;(perfect-margin-mode 1)
   (setq word-wrap t)
-  (require 'flyspell)
-  (flyspell-mode 1)
-  (set-face-attribute 'hl-line nil
-                      :box nil)
-  (set-face-attribute 'flyspell-incorrect-face nil :foreground nil :weight 'normal :underline '(:color "red" :style wave))
   (display-line-numbers-mode -1)
   )
 
@@ -24,10 +19,21 @@
   (add-hook 'text-mode-hook 'my-perfect-margin-mode-hook))
 
 (add-hook 'text-mode-hook 'setup-text-mode)
-(require 'ispell)
-(setq ispell-program-name (executable-find "hunspell")
-      ispell-dictionary "en_US")
+(use-package ispell
+  :ensure t
+  :config
+  (setq ispell-program-name (executable-find "hunspell")
+        ispell-dictionary "en_US")
+  )
 
+(use-package flyspell
+    :ensure t
+    :hook (text-mode . flyspell-mode)
+    :config
+    (set-face-attribute 'hl-line nil
+                        :box nil)
+    (set-face-attribute 'flyspell-incorrect-face nil :foreground nil :weight 'normal :underline '(:color "red" :style wave))
+    )
 
 (provide 'text)
 ;;; text.el ends here

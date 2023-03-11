@@ -17,7 +17,10 @@ Emacs configuration file
 - Kill buffer: `C-x k`
 
 ## Fonts
-- We use the `monaco` font that can be found in your repository.
+- I make use of `monaco` and `iosevka`.
+
+## Org mode
+- The configuration assumes that you have an `~/OrgRoam` folder at the root of your home directory.
 
 ## Per-language Features
 
