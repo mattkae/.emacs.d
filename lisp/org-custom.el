@@ -59,9 +59,12 @@
   (flyspell-mode 1)
 )
 
-(custom-set-variables
-   '(org-directory "~/OrgRoam")
-   '(org-agenda-files (list org-directory)))
+(setq org-directory "~/OrgRoam")
+
+(setq org-agenda-files '("~/OrgRoam" "~/OrgRoam/daily"))
+
+;(setq org-agenda-files
+;   (find-lisp-find-files "~/OrgRoam" "\.org$"))
 
 (setq org-todo-keywords
 	  '((sequence "TODO" "PROGRESS" "VERIFY" "|" "DONE" "ABANDONED")))

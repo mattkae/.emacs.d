@@ -16,7 +16,8 @@
 (use-package perfect-margin
   :ensure t
   :config
-  (add-hook 'text-mode-hook 'my-perfect-margin-mode-hook))
+  (add-hook 'text-mode-hook 'my-perfect-margin-mode-hook)
+  (add-hook 'org-mode-hook 'perfect-margin-mode))
 
 (add-hook 'text-mode-hook 'setup-text-mode)
 (use-package ispell

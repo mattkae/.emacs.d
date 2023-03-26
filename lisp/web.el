@@ -38,11 +38,11 @@
   )
 
 ;; TSX
-(use-package tree-sitter-langs
-  :config
-  (tree-sitter-require 'tsx)
-  (add-to-list 'tree-sitter-major-mode-language-alist '(typescript-tsx-mode . tsx))
-  )
+;; (use-package tree-sitter-langs
+;;   :config
+;;   (tree-sitter-require 'tsx)
+;;   (add-to-list 'tree-sitter-major-mode-language-alist '(typescript-tsx-mode . tsx))
+;;   )
 
 (define-derived-mode typescript-tsx-mode web-mode "TypeScript[tsx]")
 (add-to-list 'auto-mode-alist '("\\.tsx\\'" . typescript-tsx-mode))
