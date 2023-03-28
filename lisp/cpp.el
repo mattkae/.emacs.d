@@ -25,5 +25,8 @@
   (interactive "Enter the name of the class: ")
   )
 
+(defun me:c-mode-config ()   
+  (c-set-style "ellemtel"))
+
 (provide 'cpp)
 ;;; cpp.el ends here
