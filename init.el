@@ -25,7 +25,7 @@
 (use-package doom-themes
   :ensure t
   :config
-  (load-theme 'doom-one-light t)
+  (load-theme 'doom-ayu-mirage t)
   (doom-themes-org-config)
   )
 
