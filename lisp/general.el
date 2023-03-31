@@ -33,6 +33,11 @@
 (setq-default header-line-format mode-line-format) ; Copy mode-line
 (setq-default mode-line-format nil) ; Remove mode-line
 
+(use-package smart-mode-line
+  :ensure t
+  :config
+  (smart-mode-line-enable))
+
 ;; Tab mode
 (global-tab-line-mode t)
 
@@ -183,7 +188,7 @@
 (require 'eglot)
 (bind-key* (kbd "<f2>") #'eglot-rename)
 (bind-key* (kbd "C-x C-f") 'helm-find-files)
-(bind-key* (kbd "C-s") 'helm-do-grep-ag)
+;(bind-key* (kbd "C-s") 'helm-do-grep-ag)
 (bind-key* (kbd "M-x") 'helm-M-x)
 (bind-key* (kbd "M-.") 'xref-find-definitions)
 (bind-key* (kbd "C-x k") 'kill-this-buffer)
