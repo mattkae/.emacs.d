@@ -29,10 +29,5 @@
           indent)
        "\n"))))
 
-(use-package yasnippet
-  :ensure t
-  :config
-  (yas-global-mode 1))
-
 (provide 'python-custom)
 ;;; python-custom.el ends here

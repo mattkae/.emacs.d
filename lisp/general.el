@@ -41,6 +41,15 @@
 ;; Tab mode
 (global-tab-line-mode t)
 
+;; Disable major modes on long lines
+(global-so-long-mode 1)
+
+(use-package fast-scroll
+  :ensure t
+  :config
+  (fast-scroll-config)
+  (fast-scroll-mode 1))
+
 ;; Ability to fold regions
 (add-hook 'javascript-mode-hook (lambda () (hs-minor-mode 1)))
 (add-hook 'typescript-mode-hook (lambda () (hs-minor-mode 1)))
@@ -250,7 +259,7 @@
   :config
   (setq company-idle-delay              0.5
         company-minimum-prefix-length   2
-        company-tooltip-limit           20
+        company-tooltip-limit           10
         company-backends                '((company-capf company-gtags company-elisp company-css company-dabbrev))
         )
   )
@@ -260,7 +269,7 @@
   :defer t
   :init (company-quickhelp-mode 1)
   :config
-  (setq company-quickhelp-delay 0
+  (setq company-quickhelp-delay 0.5
         )
   )
 
@@ -355,6 +364,19 @@
   (setq flycheck-check-syntax-automatically '(save mode-enable))
   '(flycheck-idle-change-delay 1))
 
+;; Snippets
+(use-package yasnippet
+  :ensure t
+  :config
+  ;(setq yas-snippet-dirs
+  ;    '("~/.emacs.d/snippets"                 ;; personal snippets
+  ;      ))
+  (yas-global-mode 1)
+  (bind-key* (kbd "C-c y i") 'yas/insert-snippet)
+  )
+
+(use-package yasnippet-snippets
+  :ensure t)
 
 (provide 'general)
 ;;; general.el ends here
