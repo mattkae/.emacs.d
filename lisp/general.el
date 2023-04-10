@@ -138,14 +138,6 @@
 ;; Don't ask to kill when we have an open line number
 (setq-default confirm-kill-processes nil)
 
-;; Highlight indentation lines
-(use-package highlight-indent-guides
-  :ensure t
-  :config
-  (add-hook 'prog-mode-hook 'highlight-indent-guides-mode)
-  (setq highlight-indent-guides-method 'character)
-  )
-
 ;; Tree
 (use-package treemacs
   :ensure t
@@ -295,16 +287,6 @@
 ;; (use-package tree-sitter-langs
 ;;   :ensure t
 ;;   :defer t)
-
-;; Highlight similar text
-(use-package highlight-thing
-  :ensure t
-  :config
-  (setq highlight-thing-what-thing  'region)
-  (setq highlight-thing-what-thing 'word)
-  (setq highlight-thing-exclude-thing-under-point t)
-  (global-highlight-thing-mode)
-  (setq highlight-thing-delay-seconds 1.0))
 
 ;; Vterm
 
