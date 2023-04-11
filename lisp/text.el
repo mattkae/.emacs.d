@@ -26,13 +26,12 @@
         ispell-dictionary "en_US")
   )
 
+
 (use-package flyspell
     :ensure t
     :hook (text-mode . flyspell-mode)
     :config
-    (set-face-attribute 'hl-line nil
-                        :box nil)
-    (set-face-attribute 'flyspell-incorrect-face nil :foreground nil :weight 'normal :underline '(:color "red" :style wave))
+    (set-face-attribute 'flyspell-incorrect nil :foreground nil :weight 'normal :underline '(:color "red" :style wave))
     )
 
 (provide 'text)

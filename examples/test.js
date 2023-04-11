@@ -5,12 +5,12 @@
    @param y {number} The Y input
    @returns {number} x + y
 */
-function myFunction(x, y = 10) {
+function myFunctionHehe(x, y = 10) {
   return x + y
 }
 
-myFunction()
-myFunction()
+myFunctionHehe()
+myFunctionHehe()
 
 class MyBigClass {
   constructor(pValue) {

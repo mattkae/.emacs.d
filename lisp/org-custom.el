@@ -77,6 +77,8 @@
         ("DONE" . "dark green"))
       )
 
+(setq org-return-follows-link  t)
+
 (add-hook 'org-mode-hook 'org-custom-hook)
 
 (use-package org-alert
