@@ -174,6 +174,11 @@
   (setq emojify-emoji-styles '(unicode))
   (bind-key* (kbd "C-c e") #'emojify-insert-emoji)) ; override binding in any mode
 
+;; icons
+(use-package all-the-icons
+  :ensure t
+  :if (display-graphic-p))
+
 ;; Global key binds
 
 (bind-key* (kbd "C-x C-f") 'helm-find-files)
