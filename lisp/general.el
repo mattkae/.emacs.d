@@ -110,7 +110,11 @@
   (setq projectile-enable-caching t)
   (add-to-list 'projectile-globally-ignored-directories "node_modules")
   (add-to-list 'projectile-globally-ignored-directories "elpa")
+  (add-to-list 'projectile-globally-ignored-directories "build")
+  (add-to-list 'projectile-globally-ignored-directories "dist")
   (add-to-list 'projectile-project-root-files "package.json")
+  (add-to-list 'projectile-globally-ignored-files "package-lock.json")
+  
   )
 
 (use-package helm-projectile
@@ -266,21 +270,6 @@
   :bind ("<f2>" . #'eglot-rename))
 
 (set-face-underline 'eglot-highlight-symbol-face t)
-
-;; (use-package tree-sitter
-;;   :ensure t
-;;   :defer t
-;;   :config
-;;   ;; use treesitter when possible
-;;   (global-tree-sitter-mode)
-;;   ;; overwrite the default syntax-highlighting (from major modes)
-;;   (add-hook 'tree-sitter-after-on-hook #'tree-sitter-hl-mode)
-;;   :hook
-;;   (prog-mode . tree-sitter-mode))
-
-;; (use-package tree-sitter-langs
-;;   :ensure t
-;;   :defer t)
 
 ;; Vterm
 
