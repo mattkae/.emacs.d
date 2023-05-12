@@ -23,6 +23,11 @@
 (tool-bar-mode -1)
 (setq mac-shift-modifier 'meta)
 
+;; Modeline
+(use-package doom-modeline
+  :ensure t
+  :hook (after-init . doom-modeline-mode))
+
 ;; Reload user init file
 (defun reload-init-file ()
   (interactive)
