@@ -255,8 +255,8 @@
   :defer t
   :init (company-quickhelp-mode 1)
   :config
-  (setq company-quickhelp-delay 0.1
-        )
+  (setq company-quickhelp-delay 0.1)
+  (setq company-quickhelp-color-background (face-attribute 'default :background))
   )
 
 ;; Eglot
