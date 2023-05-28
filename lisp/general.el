@@ -24,9 +24,11 @@
 (setq mac-shift-modifier 'meta)
 
 ;; Modeline
-(use-package doom-modeline
-  :ensure t
-  :hook (after-init . doom-modeline-mode))
+(use-package mood-line
+  ;; Enable mood-line
+  :config
+  (mood-line-mode))
+
 
 ;; Reload user init file
 (defun reload-init-file ()
