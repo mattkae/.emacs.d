@@ -33,7 +33,7 @@
     )
   
   (org-indent-mode 1)
-  )
+  (visual-line-mode 1))
 
 (setq org-directory "~/OrgRoam")
 
@@ -48,6 +48,8 @@
 (setq org-return-follows-link  t)
 
 (add-hook 'org-mode-hook 'org-custom-hook)
+
+(setq org-src-fontify-natively t)
 
 (use-package org-super-agenda
   :ensure t)

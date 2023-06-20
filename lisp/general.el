@@ -131,7 +131,7 @@
   :config
   (setq projectile-completion-system 'helm)
   (helm-projectile-on)
-  (define-key projectile-mode-map (kbd "s-F") 'helm-projectile-grep)
+  (define-key projectile-mode-map (kbd "s-F") 'projectile-ripgrep)
   (define-key projectile-mode-map [?\s-o] 'helm-projectile-switch-project)
   (define-key projectile-mode-map [?\s-p] 'helm-projectile-find-file)
   :after (projectile helm)
