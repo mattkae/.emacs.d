@@ -26,18 +26,15 @@
   (let ((git-info (shell-command-to-string (format "git log -u -L%d,%d:%s" vc-annotate-lens-cursor-position vc-annotate-lens-cursor-position buffer-file-name))))
 
     (let (( git-info-split (split-string git-info "\n" )))
-      (message "%s" 'git-info-split)
-      (let (( author-line (nth 1 git-info-split))
-            ( date-line (nth 2 git-info-split)))
-        (overlay-put (make-overlay (point-at-eol) (+ 3 (point-at-eol))) 'display
-                     author-line)
+      (let (
+          ( commit-line (nth 0 git-info-split))
+          ( author-line (nth 1 git-info-split))
+          ( date-line (nth 2 git-info-split)))
+        (overlay-put (make-overlay (point-at-eol) (+ 3 (point-at-eol))) 'display (format "    %s\n" author-line)) 
         )
       )
     )
   )
-
-(do-stuff-if-moved-post-command)
-
 
 
  (define-minor-mode vc-annotate-lens-mode

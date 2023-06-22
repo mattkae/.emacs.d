@@ -38,8 +38,7 @@
 (setq org-directory "~/OrgRoam")
 
 (setq org-agenda-files '("~/OrgRoam" "~/OrgRoam/daily"))
-
-
+(setq org-default-notes-file (concat org-directory "/inbox.org"))
 
 (setq org-todo-keywords
 	  '((sequence "TODO" "PROGRESS" "VERIFY" "|" "DONE" "ABANDONED")))
@@ -58,9 +57,9 @@
   :ensure t
   :config
   (org-alert-enable)
-  (setq org-alert-interval 6000 ; Once per hour!
-      org-alert-notify-cutoff 10
-      org-alert-notify-after-event-cutoff nil
+  (setq org-alert-interval 3600 ; Once per hour!
+      org-alert-notify-cutoff 30
+      org-alert-notify-after-event-cutoff 30
       alert-default-style 'libnotify))
 
 (use-package org-roam
@@ -73,11 +72,27 @@
          ("C-c n g" . org-roam-graph)
          ("C-c n j" . org-roam-dailies-capture-today)
          ("C-c n t" . org-roam-tag-add)
-         ("C-c n a" . org-roam-alias-add))
+         ("C-c n a" . org-roam-alias-add)
+         ("C-c n c" . org-capture))
   :config
   (setq org-roam-node-display-template (concat "${title:*} " (propertize "${tags:10}" 'face 'org-tag)))
   (org-roam-setup)
   )
+
+(setq org-capture-templates
+      '(("t" "Todo" entry (file+headline org-default-notes-file "Tasks")
+         "* TODO %?\n DEADLINE: %t")
+        ("q" "Quick Notes" entry (file+headline org-default-notes-file "Quick Notes")
+         "* %?\Created on %U\n  %i")))
+
+(defun org-archive-done-tasks ()
+  "Archive all done tasks in an org subtree"
+  (interactive)
+  (org-map-entries
+   (lambda ()
+     (org-archive-subtree)
+     (setq org-map-continue-from (org-element-property :begin (org-element-at-point))))
+   "/DONE" 'tree))
 
 (provide 'org-custom)
 ;;; org-custom.el ends here
