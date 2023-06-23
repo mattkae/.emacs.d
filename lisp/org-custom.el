@@ -83,7 +83,7 @@
       '(("t" "Todo" entry (file+headline org-default-notes-file "Tasks")
          "* TODO %?\n DEADLINE: %t")
         ("q" "Quick Notes" entry (file+headline org-default-notes-file "Quick Notes")
-         "* %?\Created on %U\n  %i")))
+         "* %?Created on %U\n  %i")))
 
 (defun org-archive-done-tasks ()
   "Archive all done tasks in an org subtree"
