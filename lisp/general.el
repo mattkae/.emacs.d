@@ -139,9 +139,9 @@
   (add-to-list 'projectile-globally-ignored-directories "dist")
   (add-to-list 'projectile-project-root-files "package.json")
   (add-to-list 'projectile-globally-ignored-files "package-lock.json")
-  (define-key projectile-mode-map (kbd "s-F") 'projectile-ripgrep)
-  (define-key projectile-mode-map [?\s-o] 'projectile-switch-project)
-  (define-key projectile-mode-map [?\s-p] 'projectile-find-file)
+  (define-key projectile-mode-map (kbd "C-c p f") 'projectile-ripgrep)
+  (define-key projectile-mode-map (kbd "C-c p o") 'projectile-switch-project)
+  (define-key projectile-mode-map (kbd "C-c p p") 'projectile-find-file)
 
   )
 
@@ -183,15 +183,15 @@
   :ensure t)
 
 ;; Emojis
-(use-package emojify
-  :ensure t
-  :config
-  (when (member "Segoe UI Emoji" (font-family-list))
-    (set-fontset-font
-     t 'symbol (font-spec :family "Segoe UI Emoji") nil 'prepend))
-  (setq emojify-display-style 'unicode)
-  (setq emojify-emoji-styles '(unicode))
-  (bind-key* (kbd "C-c e") #'emojify-insert-emoji)) ; override binding in any mode
+;; (use-package emojify
+;;   :ensure t
+;;   :config
+;;   (when (member "Segoe UI Emoji" (font-family-list))
+;;     (set-fontset-font
+;;      t 'symbol (font-spec :family "Segoe UI Emoji") nil 'prepend))
+;;   (setq emojify-display-style 'unicode)
+;;   (setq emojify-emoji-styles '(unicode))
+;;   (bind-key* (kbd "C-c e") #'emojify-insert-emoji)) ; override binding in any mode
 
 ;; icons
 (use-package all-the-icons
@@ -201,7 +201,7 @@
 ;; Global key binds
 (bind-key* (kbd "M-.") 'xref-find-definitions)
 (bind-key* (kbd "C-x k") 'kill-this-buffer)
-(bind-key* (kbd "C-;") 'treemacs)
+(bind-key* (kbd "C-C ;") 'treemacs)
 
 (defun my-create-file (filename)
   "Create a file and refresh neotree.  FILENAME File to create."
