@@ -57,11 +57,12 @@
 (setq-default indent-tabs-mode nil)  ; use spaces only if nil
 (setq-default tab-width 2) ; Assuming you want your tabs to be four spaces wide
 
-(setq default-font "JetBrains Mono Nerd")
-(setq default-font-size 14)
-(setq current-font-size default-font-size)
+(set-face-attribute 'default nil
+                    :family "JetBrains Mono"
+                    :height 100
+                    :weight 'normal
+                    :width 'normal)
 
-;;(set-face-attribute 'default nil :height 110 :family  "Consolas")
 (set-language-environment "UTF-8")
 (set-default-coding-systems 'utf-8)
 
