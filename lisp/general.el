@@ -11,6 +11,8 @@
   kept-old-versions 2
   version-control t)
 
+(add-to-list 'default-frame-alist '(font . "JetBrains Mono-10"))
+
 ;; Initial major mode
 (setq initial-major-mode 'text-mode)
 
