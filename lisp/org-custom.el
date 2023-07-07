@@ -53,14 +53,14 @@
 (use-package org-super-agenda
   :ensure t)
 
-(use-package org-alert
-  :ensure t
-  :config
-  (org-alert-enable)
-  (setq org-alert-interval 3600 ; Once per hour!
-      org-alert-notify-cutoff 30
-      org-alert-notify-after-event-cutoff 30
-      alert-default-style 'libnotify))
+;; (use-package org-alert
+;;   :ensure t
+;;   :config
+;;   (org-alert-enable)
+;;   (setq org-alert-interval 3600 ; Once per hour!
+;;       org-alert-notify-cutoff 30
+;;       org-alert-notify-after-event-cutoff 30
+;;       alert-default-style 'libnotify))
 
 (use-package org-roam
   :ensure t

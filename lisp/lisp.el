@@ -4,7 +4,7 @@
 ;;(add-hook 'emacs-lisp-mode-hook 'eglot-ensure)
 (defun setup-lisp()
   "Set up the Lisp auto complete."
-  (company-mode t)
+  ;(company-mode t)
   )
 
 

@@ -4,9 +4,9 @@
 ;; Web general
 (defun my-web-mode-colors ()
   "Set colors for web mode."
-  (set-face-background 'web-mode-current-element-highlight-face "#FFFDD0")
-  (set-face-background 'web-mode-current-column-highlight-face "gray97")
-  (set-face-foreground 'web-mode-current-element-highlight-face "black")
+  ;; (set-face-background 'web-mode-current-element-highlight-face "#FFFDD0")
+  ;; (set-face-background 'web-mode-current-column-highlight-face "gray97")
+  ;; (set-face-foreground 'web-mode-current-element-highlight-face "black")
   )
 
 (use-package web-mode
@@ -19,7 +19,7 @@
            )
   (my-web-mode-colors)
   )
-(add-to-list 'auto-mode-alist '("\\.html?\\'" . web-mode))
+(add-to-list 'auto-mode-alist '("\\.html?\\'" . html-mode))
 (setq-default js-indent-level 2)
 
 (use-package flycheck

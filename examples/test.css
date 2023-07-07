@@ -1,9 +1,10 @@
 
 .f123 {
-  font-family: "Helvetica";
+    font-family: "Helvetica";
+    font-size: 12rem;
 }
 
 .f123 {
-  display: flex;
-  flex-basis: row;
+    display: flex;
+    flex-basis: row;
 }
