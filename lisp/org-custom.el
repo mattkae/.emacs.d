@@ -96,5 +96,8 @@
      (setq org-map-continue-from (org-element-property :begin (org-element-at-point))))
    "/DONE" 'tree))
 
+(use-package org-download
+  :ensure t)
+
 (provide 'org-custom)
 ;;; org-custom.el ends here
