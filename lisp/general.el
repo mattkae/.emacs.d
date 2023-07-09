@@ -1,11 +1,18 @@
 ;;; Code:
 
+;; Initialization screen
+(setq fancy-splash-image "~/.emacs.d/images/true.png")
+(setq inhibit-startup-screen t
+      initial-scratch-message nil
+      sentence-end-double-space nil
+      ring-bell-function 'ignore
+      frame-resize-pixelwise t)
+
 ;; Backup files
-(setq backup-directory-alist
-      `((".*" . ,temporary-file-directory)))
-(setq auto-save-file-name-transforms
-      `((".*" ,temporary-file-directory t)))
-(setq backup-by-copying t)
+(setq make-backup-files nil
+      auto-save-default nil
+      create-lockfiles nil)
+
 (setq delete-old-versions t
   kept-new-versions 6
   kept-old-versions 2
@@ -82,9 +89,6 @@
 ;; Fringe
 (setq-default left-fringe-width  20)
 (setq-default right-fringe-width  20)
-
-;; Initialization screen
-(setq fancy-splash-image "~/.emacs.d/images/true.png")
 
 ;; Highlight todos
 (use-package hl-todo

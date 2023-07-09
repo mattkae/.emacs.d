@@ -5,7 +5,7 @@
 - This is my list
 ** TODO This is a TODO entry
 
-#+BEGIN_SRC js
+#+BEGIN_SRC java
 
   function x() {
     const y = 10;
