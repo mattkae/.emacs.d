@@ -82,6 +82,12 @@
 ;; Line numbers
 (global-display-line-numbers-mode 1)
 
+;; Margin
+(use-package perfect-margin
+  :ensure t
+  :config
+  (perfect-margin-mode t))
+
 ;; Show number of matches
 (setq isearch-lazy-highlight t)
 (setq isearch-lazy-count t)
