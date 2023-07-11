@@ -41,7 +41,8 @@
 (setq org-default-notes-file (concat org-directory "/inbox.org"))
 
 (setq org-todo-keywords
-	  '((sequence "TODO" "PROGRESS" "VERIFY" "|" "DONE" "ABANDONED")))
+	    '((sequence "TODO" "PROGRESS" "VERIFY" "|" "DONE" "ABANDONED")
+        (sequence "IDEA(i)" "QUESTION(q)" "|" "RESOLVED")))
 
 
 (setq org-return-follows-link  t)
@@ -50,14 +51,12 @@
 
 (setq org-src-fontify-natively t)
 
-(use-package org-alert
-  :ensure t
-  :config
-  (org-alert-enable)
-  (setq org-alert-interval 3600 ; Once per hour!
-      org-alert-notify-cutoff 30
-      org-alert-notify-after-event-cutoff 30
-      alert-default-style 'libnotify))
+;; (use-package org-alert
+;;   :ensure t
+;;   :config
+;;   (setq org-alert-interval 36000 ; Once per hour!
+;;       alert-default-style 'libnotify)
+;;   (org-alert-enable))
 
 (use-package org-roam
   :ensure t
@@ -84,7 +83,7 @@
 (setq org-capture-templates
       '(("t" "Todo" entry (file+headline org-default-notes-file "Tasks")
          "* TODO %?\n DEADLINE: %t")
-        ("q" "Quick Notes" entry (file+headline org-default-notes-file "Quick Notes")
+        ("n" "Quick Notes" entry (file+headline org-default-notes-file "Quick Notes")
          "* %?Created on %U\n  %i")))
 
 (defun org-archive-done-tasks ()
