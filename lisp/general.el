@@ -191,15 +191,15 @@
   :ensure t)
 
 ;; Emojis
-;; (use-package emojify
-;;   :ensure t
-;;   :config
-;;   (when (member "Segoe UI Emoji" (font-family-list))
-;;     (set-fontset-font
-;;      t 'symbol (font-spec :family "Segoe UI Emoji") nil 'prepend))
-;;   (setq emojify-display-style 'unicode)
-;;   (setq emojify-emoji-styles '(unicode))
-;;   (bind-key* (kbd "C-c e") #'emojify-insert-emoji)) ; override binding in any mode
+(use-package emojify
+  :ensure t
+  :config
+  (when (member "Segoe UI Emoji" (font-family-list))
+    (set-fontset-font
+     t 'symbol (font-spec :family "Segoe UI Emoji") nil 'prepend))
+  (setq emojify-display-style 'unicode)
+  (setq emojify-emoji-styles '(unicode))
+  (bind-key* (kbd "C-c e") #'emojify-insert-emoji)) ; override binding in any mode
 
 ;; icons
 (use-package all-the-icons
@@ -209,7 +209,7 @@
 ;; Global key binds
 (bind-key* (kbd "M-.") 'xref-find-definitions)
 (bind-key* (kbd "C-x k") 'kill-this-buffer)
-(bind-key* (kbd "C-C ;") 'treemacs)
+(bind-key* (kbd "C-;") 'treemacs)
 
 (defun my-create-file (filename)
   "Create a file and refresh neotree.  FILENAME File to create."
@@ -362,6 +362,12 @@
 
 (use-package yasnippet-snippets
   :ensure t)
+
+(use-package centered-window
+  :ensure t
+  :config
+  (setq cwm-centered-window-width 180)
+  (centered-window-mode t))
 
 (provide 'general)
 ;;; general.el ends here
