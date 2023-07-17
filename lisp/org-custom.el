@@ -69,7 +69,8 @@
          ("C-c n j" . org-roam-dailies-capture-today)
          ("C-c n t" . org-roam-tag-add)
          ("C-c n a" . org-roam-alias-add)
-         ("C-c n c" . org-capture))
+         ("C-c n c" . org-capture)
+         ("C-c n r" . org-roam-refile))
   :config
   (setq org-roam-node-display-template (concat "${title:*} " (propertize "${tags}" 'face 'org-tag)))
   (setq org-roam-dailies-capture-templates
