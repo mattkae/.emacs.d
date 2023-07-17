@@ -332,7 +332,9 @@
 (use-package drag-stuff
   :config
   (drag-stuff-global-mode)
-  (drag-stuff-define-keys)
+  ;; Note: I do NOT use (drag-stuff-define-keys) because I want M-<LEFT/RIGHT> to work in org mode
+  (define-key drag-stuff-mode-map (drag-stuff--kbd 'up) 'drag-stuff-up)
+  (define-key drag-stuff-mode-map (drag-stuff--kbd 'down) 'drag-stuff-down)
   )
 
 ;; Copy the entire buffer.

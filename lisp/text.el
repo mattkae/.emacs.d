@@ -14,12 +14,12 @@
         ispell-dictionary "en_US")
   )
 
-(use-package flyspell
-    :ensure t
-    :hook (text-mode . flyspell-mode)
-    :config
-    (set-face-attribute 'flyspell-incorrect nil :foreground nil :weight 'normal :underline '(:color "red" :style wave))
-    )
+;; (use-package flyspell
+;;     :ensure t
+;;     :hook (text-mode . flyspell-mode)
+;;     :config
+;;     (set-face-attribute 'flyspell-incorrect nil :foreground nil :weight 'normal :underline '(:color "red" :style wave))
+;;     )
 
 (provide 'text)
 ;;; text.el ends here
