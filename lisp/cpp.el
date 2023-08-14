@@ -12,12 +12,6 @@
   ;; (electric-indent-mode 0)
   )
 
-(use-package eglot
-  :ensure t
-  :config
-  (add-hook 'c-mode-common-hook 'eglot-ensure)
-  )
-
 (add-hook 'c-mode-common-hook 'setup-c)
 
 (defun create-cpp-class()

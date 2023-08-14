@@ -284,7 +284,10 @@
   :custom
   (eglot-autoshutdown t)
   :ensure t
-  :bind ("<f2>" . #'eglot-rename))
+  :bind ("<f2>" . #'eglot-rename)
+  :config
+  (add-to-list 'eglot-server-programs '((c++-mode c-mode) "clangd"))
+  (add-hook 'c-mode-common-hook 'eglot-ensure))
 
 (set-face-underline 'eglot-highlight-symbol-face t)
 
@@ -362,12 +365,6 @@
 
 (use-package yasnippet-snippets
   :ensure t)
-
-(use-package centered-window
-  :ensure t
-  :config
-  (setq cwm-centered-window-width 180)
-  (centered-window-mode t))
 
 (provide 'general)
 ;;; general.el ends here
