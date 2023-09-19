@@ -1,4 +1,4 @@
-
+1
 ;;; Code:
 (use-package python
   :ensure t)
@@ -8,6 +8,19 @@
   (add-to-list 'eglot-server-programs '(python-mode . ("pylsp")))
   :hook
   ((python-mode . eglot-ensure)))
+
+(use-package pyvenv
+  :ensure t
+  :config
+  (pyvenv-mode t)
+
+  ;; Set correct Python interpreter
+  (setq pyvenv-post-activate-hooks
+        (list (lambda ()
+                (setq python-shell-interpreter (concat pyvenv-virtual-env "bin/python3")))))
+  (setq pyvenv-post-deactivate-hooks
+        (list (lambda ()
+                (setq python-shell-interpreter "python3")))))
 
 (defun python-args-to-google-docstring (text &optional make-fields)
   "Return a reST docstring format for the python arguments in yas-text."
@@ -28,6 +41,8 @@
           (list "" "Args:" formatted-args)
           indent)
        "\n"))))
+
+(setq python-indent-guess-indent-offset nil)
 
 (provide 'python-custom)
 ;;; python-custom.el ends here
