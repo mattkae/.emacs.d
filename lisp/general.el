@@ -191,15 +191,16 @@
   :ensure t)
 
 ;; Emojis
-(use-package emojify
-  :ensure t
-  :config
-  (when (member "Segoe UI Emoji" (font-family-list))
-    (set-fontset-font
-     t 'symbol (font-spec :family "Segoe UI Emoji") nil 'prepend))
-  (setq emojify-display-style 'unicode)
-  (setq emojify-emoji-styles '(unicode))
-  (bind-key* (kbd "C-c e") #'emojify-insert-emoji)) ; override binding in any mode
+;; (use-package emojify
+;;   :ensure t
+;;   :config
+;;   (when (member "Segoe UI Emoji" (font-family-list))
+;;     (set-fontset-font
+;;      t 'symbol (font-spec :family "Segoe UI Emoji") nil 'prepend))
+;;   (setq emojify-display-style 'unicode)
+;;   (setq emojify-emoji-styles '(unicode))
+;;   (bind-key* (kbd "C-c e") #'emojify-insert-emoji)) ; override binding i
+;;  n any mode
 
 ;; icons
 (use-package all-the-icons
@@ -220,6 +221,7 @@
         company-minimum-prefix-length   2
         company-tooltip-limit           10
         company-backends                '((company-capf company-gtags company-elisp company-css company-dabbrev company-nxml))
+        company-dabbrev-downcase nil
         )
   )
 
@@ -243,6 +245,9 @@
   (add-hook 'c-mode-common-hook 'eglot-ensure))
 
 (set-face-underline 'eglot-highlight-symbol-face t)
+
+(bind-key* (kbd "M-n") 'flymake-goto-next-error)
+(bind-key* (kbd "M-p") 'flymake-goto-prev-error)
 
 ;; Vterm
 
@@ -293,12 +298,6 @@
   (define-key drag-stuff-mode-map (drag-stuff--kbd 'down) 'drag-stuff-down)
   )
 
-(use-package flycheck
-  :ensure t
-  :config
-  (setq flycheck-check-syntax-automatically '(save mode-enable))
-  '(flycheck-idle-change-delay 1))
-
 ;; Snippets
 (use-package yasnippet
   :ensure t
@@ -314,7 +313,19 @@
   :ensure t)
 
 (use-package ledger-mode
-  :ensure t)
+  :ensure t
+  :config
+  (add-to-list 'auto-mode-alist '("\\.ledger\\'" . ledger-mode)))
+
+(use-package plantuml-mode
+  :ensure t
+  :config
+  (add-to-list 'auto-mode-alist '("\\.puml\\'" . plantuml-mode)))
+
+(add-hook 'plantuml-mode-hook
+          (lambda ()
+            (setq indent-line-function (lambda () 'noindent))))
+
 
 (provide 'general)
 ;;; general.el ends here
