@@ -60,6 +60,7 @@
 (add-hook 'c-mode-hook (lambda () (hs-minor-mode 1)))
 (add-hook 'python-mode-hook (lambda () (hs-minor-mode 1)))
 (add-hook 'emacs-lisp-mode-hook (lambda () (hs-minor-mode 1)))
+(bind-key* (kbd "C-<tab>") 'hs-toggle-hiding)
 
 ;; Default Values
 (setq-default indent-tabs-mode nil)  ; use spaces only if nil
