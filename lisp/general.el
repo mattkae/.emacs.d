@@ -266,6 +266,8 @@
 (use-package vterm
   :ensure t
   :defer t
+  :config
+  (define-key vterm-mode-map (kbd "C-c C-c") 'vterm--self-insert)
   )
 (add-hook 'vterm-mode-hook 'vterm-mode-set-colors)
 
