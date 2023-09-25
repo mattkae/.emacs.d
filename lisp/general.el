@@ -16,6 +16,11 @@
       auto-save-default nil
       create-lockfiles nil)
 
+; Inhibit C-z
+(when (display-graphic-p)
+  (global-unset-key (kbd "C-z"))
+  (global-unset-key (kbd "C-x C-z")))
+
 (setq delete-old-versions t
   kept-new-versions 6
   kept-old-versions 2
@@ -323,7 +328,10 @@
 (use-package plantuml-mode
   :ensure t
   :config
-  (add-to-list 'auto-mode-alist '("\\.puml\\'" . plantuml-mode)))
+  (add-to-list 'auto-mode-alist '("\\.puml\\'" . plantuml-mode))
+  (setq plantuml-jar-path "~/.emacs.d/plantuml-1.2023.11.jar")
+  (setq plantuml-default-exec-mode 'jar)
+  (setq plantuml-indent-level 4))
 
 (add-hook 'plantuml-mode-hook
           (lambda ()
