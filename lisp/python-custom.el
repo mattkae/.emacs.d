@@ -44,5 +44,14 @@
 
 (setq python-indent-guess-indent-offset nil)
 
+(defun mk/python/remove_unused ()
+  "Removes unused imports"
+  (interactive)
+  (setq command (concat "autoflake --in-place --remove-unused-variables " buffer-file-name))
+  (shell-command command)
+  ;; Reload the modified file
+  (revert-buffer t t)
+  )
+
 (provide 'python-custom)
 ;;; python-custom.el ends here

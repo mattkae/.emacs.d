@@ -69,6 +69,5 @@
           (other-window -1))))))
 (bind-key* (kbd "C-c f r") 'mk/rename-file)
 
-
 (provide 'mk)
 ;;; mk.el ends here

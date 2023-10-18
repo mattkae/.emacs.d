@@ -12,6 +12,7 @@
   (c-set-offset 'substatement-open 0)
   (c-set-offset 'arglist-intro '+)
   (c-set-offset 'arglist-cont-non-empty '+)
+  (c-set-offset 'argslist-close '+)
   )
 
 (add-hook 'c-mode-common-hook 'setup-c)
