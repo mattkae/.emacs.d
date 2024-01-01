@@ -69,5 +69,9 @@
           (other-window -1))))))
 (bind-key* (kbd "C-c f r") 'mk/rename-file)
 
+(defun mk/meow ()
+  (interactive)
+  (print "Meow!"))
+
 (provide 'mk)
 ;;; mk.el ends here
