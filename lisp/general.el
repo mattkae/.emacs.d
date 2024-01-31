@@ -183,7 +183,7 @@
   :ensure t
   :config
   (projectile-mode +1)
-  (setq projectile-switch-project-action 'treemacs-add-and-display-current-project-exclusively)
+  ;(setq projectile-switch-project-action 'treemacs-add-and-display-current-project-exclusively)
   (setq projectile-indexing-method 'native)
   (setq projectile-enable-caching t)
   (setq projectile-use-git-grep t)
@@ -200,16 +200,21 @@
   )
 
 ;; Tree
-(use-package treemacs
-  :ensure t
-  :config
-  (add-hook 'treemacs-mode-hook treemacs-filewatch-mode)
-  (add-hook 'treemacs-mode-hook treemacs-git-mode)
-  )
+;; (use-package treemacs
+;;   :ensure t
+;;   :config
+;;   (add-hook 'treemacs-mode-hook treemacs-filewatch-mode)
+;;   (add-hook 'treemacs-mode-hook treemacs-git-mode)
+;;   )
 
-(use-package treemacs-projectile
-  :ensure t
-  :after (treemacs projectile))
+;; (use-package treemacs-nerd-icons
+;;   :config
+;;   (treemacs-load-theme "nerd-icons"))
+
+;; (use-package treemacs-projectile
+;;   :ensure t
+;;   :after (treemacs projectile))
+;; (bind-key* (kbd "C-;") 'treemacs)
 
 
 ;; Git
@@ -251,7 +256,6 @@
 ;; Global key binds
 (bind-key* (kbd "M-.") 'xref-find-definitions)
 (bind-key* (kbd "C-x k") 'kill-this-buffer)
-(bind-key* (kbd "C-;") 'treemacs)
 
 (use-package company
   :ensure t
