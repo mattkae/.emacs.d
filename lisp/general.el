@@ -113,21 +113,12 @@
 (setq-default left-fringe-width  20)
 (setq-default right-fringe-width  20)
 
-;; Margins: https://stackoverflow.com/a/22320638/7980887
-(defun my-set-text-margins ()
-  "Set margins in current buffer."
-  (setq left-margin-width 50)
-  (setq right-margin-width 50))
-
-(add-hook 'text-mode-hook 'my-set-text-margins)
-
-(defun my-set-prog-margins ()
-  "Set margins in current buffer."
-  (setq left-margin-width 25)
-  (setq right-margin-width 25))
-
-(add-hook 'prog-mode-hook 'my-set-prog-margins)
-
+;; Margin
+(use-package perfect-margin
+  :ensure t
+  :config
+  (perfect-margin-mode 1)
+  )
 
 ;; Highlight todos
 (use-package hl-todo
@@ -232,9 +223,10 @@
 (use-package git-gutter-fringe
   :ensure t
   :config
-  (define-fringe-bitmap 'git-gutter-fr:added [224] nil nil '(center repeated))
-  (define-fringe-bitmap 'git-gutter-fr:modified [224] nil nil '(center repeated))
-  (define-fringe-bitmap 'git-gutter-fr:deleted [128 192 224 240] nil nil 'bottom))
+  ;(define-fringe-bitmap 'git-gutter-fr:added [224] nil nil '(center repeated))
+  ;(define-fringe-bitmap 'git-gutter-fr:modified [224] nil nil '(center repeated))
+                                        ;(define-fringe-bitmap 'git-gutter-fr:deleted [128 192 224 240] nil nil 'bottom)
+  )
 
 (use-package magit
   :ensure t)

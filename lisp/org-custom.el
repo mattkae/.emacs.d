@@ -112,5 +112,7 @@
 (use-package org-download
   :ensure t)
 
+(setq org-log-repeat nil)
+
 (provide 'org-custom)
 ;;; org-custom.el ends here
