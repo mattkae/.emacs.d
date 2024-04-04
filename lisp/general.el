@@ -155,6 +155,7 @@
   ;; (setq orderless-style-dispatchers '(+orderless-consult-dispatch orderless-affix-dispatch)
   ;;       orderless-component-separator #'orderless-escapable-split-on-space)
   (setq completion-styles '(orderless basic)
+        completion-ignore-case t
         completion-category-defaults nil
         completion-category-overrides '((file (styles partial-completion)))))
 
@@ -198,23 +199,6 @@
   (define-key projectile-mode-map (kbd "C-c p p") 'projectile-find-file)
 
   )
-
-;; Tree
-;; (use-package treemacs
-;;   :ensure t
-;;   :config
-;;   (add-hook 'treemacs-mode-hook treemacs-filewatch-mode)
-;;   (add-hook 'treemacs-mode-hook treemacs-git-mode)
-;;   )
-
-;; (use-package treemacs-nerd-icons
-;;   :config
-;;   (treemacs-load-theme "nerd-icons"))
-
-;; (use-package treemacs-projectile
-;;   :ensure t
-;;   :after (treemacs projectile))
-;; (bind-key* (kbd "C-;") 'treemacs)
 
 
 ;; Git
@@ -309,34 +293,6 @@
 	(face-remap-add-relative 'default '(:background "#232627"))
 	(face-remap-add-relative 'default '(:foreground"#fcfcfc"))
 	)
-
-(use-package vterm
-  :ensure t
-  :defer t
-  :config
-  (define-key vterm-mode-map (kbd "C-c C-c") 'vterm--self-insert)
-  )
-(add-hook 'vterm-mode-hook 'vterm-mode-set-colors)
-
-(use-package vterm-toggle
-  :ensure t
-  :config
-  (setq vterm-toggle-fullscreen-p nil)
-  (add-to-list 'display-buffer-alist
-               '((lambda (buffer-or-name _)
-                   (let ((buffer (get-buffer buffer-or-name)))
-                     (with-current-buffer buffer
-                       (or (equal major-mode 'vterm-mode)
-                           (string-prefix-p vterm-buffer-name (buffer-name buffer))))))
-                 (display-buffer-reuse-window display-buffer-at-bottom)
-                 ;;(display-buffer-reuse-window display-buffer-in-direction)
-                 ;;display-buffer-in-direction/direction/dedicated is added in emacs27
-                 ;;(direction . bottom)
-                 ;;(dedicated . t) ;dedicated is supported in emacs27
-                 (reusable-frames . visible)
-                 (window-height . 0.2)))
-  :after (vterm))
-(bind-key* (kbd "M-t") 'vterm-toggle)
 
 ;; Line movement
 (use-package drag-stuff
