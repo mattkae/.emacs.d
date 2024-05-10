@@ -69,7 +69,7 @@
 (setq initial-major-mode 'text-mode)
 
 ;; Auto revert mode to reload disk
-(global-auto-revert-mode 1)
+(global-auto-revert-mode t)
 
 ;; menu bars
 (menu-bar-mode -1)
@@ -212,10 +212,9 @@
 (use-package git-gutter-fringe
   :ensure t
   :config
-  ;(define-fringe-bitmap 'git-gutter-fr:added [224] nil nil '(center repeated))
-  ;(define-fringe-bitmap 'git-gutter-fr:modified [224] nil nil '(center repeated))
-                                        ;(define-fringe-bitmap 'git-gutter-fr:deleted [128 192 224 240] nil nil 'bottom)
-  )
+  (define-fringe-bitmap 'git-gutter-fr:added [224] nil nil '(center repeated))
+  (define-fringe-bitmap 'git-gutter-fr:modified [224] nil nil '(center repeated))
+  (define-fringe-bitmap 'git-gutter-fr:deleted [128 192 224 240] nil nil 'bottom))
 
 (use-package magit
   :ensure t)
@@ -270,7 +269,7 @@
   :ensure t
   :bind ("<f2>" . #'eglot-rename)
   :config
-  (add-to-list 'eglot-server-programs '((c++-mode c-mode) "clangd"))
+  (add-to-list 'eglot-server-programs '((c++-mode c-mode) "clangd-19"))
   (add-to-list 'eglot-server-programs `((dart-mode) "/home/matthew/Programs/flutter/bin/dart" "language-server"))
   (add-hook 'c-mode-common-hook 'eglot-ensure)
   (add-hook 'dart-mode-hook 'eglot-ensure))

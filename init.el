@@ -29,32 +29,13 @@
                      gcs-done)))
 
 ;; Theme
-;; (use-package doom-themes
-;;   :ensure t
-;;   :config
-;;   (load-theme 'doom-ayu-mirage t)
-;;   (doom-themes-org-config)
-;;   )
-
-
-(use-package ef-themes
+(use-package leuven-theme
+  :ensure t
   :config
-  (load-theme 'ef-light t))
-
-;; (use-package kaolin-themes
-;;   :config
-;;   (load-theme 'kaolin-dark t)
-;;   (kaolin-treemacs-theme))
+  (load-theme 'leuven t))
 
 (use-package autothemer
   :ensure t)
-;(load-theme 'modus-operandi)
-;(load-file "~/.emacs.d/lisp/kanagawa-theme.el")
-;(load-theme 'kanagawa t)
-;; (use-package material-theme
-;;   :ensure t
-;;   :config
-;;   (load-theme 'material-light t))
 
 
 (set-frame-parameter (selected-frame) 'alpha '(99 99))
