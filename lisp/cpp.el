@@ -12,10 +12,11 @@
   (c-set-offset 'substatement-open 0)
   (c-set-offset 'arglist-intro '+)
   (c-set-offset 'arglist-cont-non-empty '+)
-  (c-set-offset 'argslist-close '+)
+  (c-set-offset 'arglist-close '+)
   (c-set-offset 'statement-cont 0)
   )
 
+(setup-c)
 (add-hook 'c-mode-common-hook 'setup-c)
 
 (defun mk/cpp/generate-compile-commands-cmake()

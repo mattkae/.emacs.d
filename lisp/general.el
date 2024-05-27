@@ -274,7 +274,7 @@
   (add-hook 'c-mode-common-hook 'eglot-ensure)
   (add-hook 'dart-mode-hook 'eglot-ensure))
 
-(set-face-underline 'eglot-highlight-symbol-face t)
+;; (set-face-underline 'eglot-highlight-symbol-face t)
 
 (bind-key* (kbd "M-n") 'flymake-goto-next-error)
 (bind-key* (kbd "M-p") 'flymake-goto-prev-error)
