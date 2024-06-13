@@ -245,7 +245,8 @@
   :defer t
   :init (add-hook 'after-init-hook 'global-company-mode)
   :config
-  (setq company-idle-delay              0.1
+  (bind-key* (kbd "C-.") 'company-complete)
+  (setq company-idle-delay nil
         company-minimum-prefix-length   2
         company-tooltip-limit           10
         company-backends                '((company-capf company-gtags company-elisp company-css company-dabbrev company-nxml))
@@ -258,7 +259,6 @@
   :defer t
   :init (company-quickhelp-mode 1)
   :config
-  (setq company-quickhelp-delay 0.1)
   (setq company-quickhelp-color-background (face-attribute 'default :background))
   )
 
@@ -270,9 +270,7 @@
   :bind ("<f2>" . #'eglot-rename)
   :config
   (add-to-list 'eglot-server-programs '((c++-mode c-mode) "clangd-19"))
-  (add-to-list 'eglot-server-programs `((dart-mode) "/home/matthew/Programs/flutter/bin/dart" "language-server"))
-  (add-hook 'c-mode-common-hook 'eglot-ensure)
-  (add-hook 'dart-mode-hook 'eglot-ensure))
+  (add-to-list 'eglot-server-programs `((dart-mode) "/home/matthew/Programs/flutter/bin/dart" "language-server")))
 
 ;; (set-face-underline 'eglot-highlight-symbol-face t)
 

@@ -15,7 +15,7 @@ My emacs configuration file. This configuration only works with Emacs version 28
 - Move line up/down: `M-<UP/DOWN>`
 - Find references: `M-?`
 - Kill buffer: `C-x k`
-- Toggle tree: `C-c ;`
+- Autocomplete: `C-.`
 
 ## Fonts
 - I make use of `monaco` and `iosevka`.

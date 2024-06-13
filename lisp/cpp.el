@@ -14,6 +14,7 @@
   (c-set-offset 'arglist-cont-non-empty '+)
   (c-set-offset 'arglist-close '+)
   (c-set-offset 'statement-cont 0)
+  (c-set-offset 'statement-case-open 0)
   )
 
 (setup-c)
