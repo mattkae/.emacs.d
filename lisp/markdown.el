@@ -13,5 +13,8 @@
   :config
   (setq markdown-fontify-code-blocks-natively t))
 
+(add-hook 'markdown-mode-hook '(lambda () (setq fill-column 80)))
+(add-hook 'markdown-mode-hook 'auto-fill-mode)
+
 (provide 'markdown)
 ;;; markdown.el ends here
