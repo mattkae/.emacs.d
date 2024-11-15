@@ -219,18 +219,6 @@
 (use-package magit
   :ensure t)
 
-;; Emojis
-;; (use-package emojify
-;;   :ensure t
-;;   :config
-;;   (when (member "Segoe UI Emoji" (font-family-list))
-;;     (set-fontset-font
-;;      t 'symbol (font-spec :family "Segoe UI Emoji") nil 'prepend))
-;;   (setq emojify-display-style 'unicode)
-;;   (setq emojify-emoji-styles '(unicode))
-;;   (bind-key* (kbd "C-c e") #'emojify-insert-emoji)) ; override binding i
-;;  n any mode
-
 ;; icons
 (use-package all-the-icons
   :ensure t
@@ -245,8 +233,7 @@
   :defer t
   :init (add-hook 'after-init-hook 'global-company-mode)
   :config
-  (setq company-idle-delay              0.1
-        company-minimum-prefix-length   2
+  (setq company-minimum-prefix-length   2
         company-tooltip-limit           10
         company-backends                '((company-capf company-gtags company-elisp company-css company-dabbrev company-nxml))
         company-dabbrev-downcase nil
@@ -258,7 +245,6 @@
   :defer t
   :init (company-quickhelp-mode 1)
   :config
-  (setq company-quickhelp-delay 0.1)
   (setq company-quickhelp-color-background (face-attribute 'default :background))
   )
 
@@ -269,7 +255,7 @@
   :ensure t
   :bind ("<f2>" . #'eglot-rename)
   :config
-  (add-to-list 'eglot-server-programs '((c++-mode c-mode) "clangd-19"))
+  (add-to-list 'eglot-server-programs '((c++-mode c-mode) "clangd-18"))
   (add-to-list 'eglot-server-programs `((dart-mode) "/home/matthew/Programs/flutter/bin/dart" "language-server"))
   (add-hook 'c-mode-common-hook 'eglot-ensure)
   (add-hook 'dart-mode-hook 'eglot-ensure))
