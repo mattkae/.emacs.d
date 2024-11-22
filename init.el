@@ -28,18 +28,7 @@
                      (emacs-init-time "%.2f")
                      gcs-done)))
 
-;; Theme
-;; (use-package leuven-theme
-;;   :ensure t
-;;   :config
-;;   (load-theme 'leuven t))
-
 (load-theme 'dracula t)
-
-;; (use-package autothemer
-;;   :ensure t)
-
-
 (set-frame-parameter (selected-frame) 'alpha '(99 99))
 (add-to-list 'default-frame-alist '(alpha 99 99))
 
@@ -53,11 +42,9 @@
 (require 'lisp)
 (require 'json)
 (require 'python-custom)
-;(require 'vc-annotate-lens-mode)
 (require 'rust)
 (require 'mk)
 (require 'resize-frame)
-
 
 (require 'server)
 (unless (server-running-p)

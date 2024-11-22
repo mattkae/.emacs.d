@@ -139,7 +139,7 @@
   ;; (setq vertico-scroll-margin 0)
 
   ;; Show more candidates
-  ;; (setq vertico-count 20)
+  (setq vertico-count 24)
 
   ;; Grow and shrink the Vertico minibuffer
   ;; (setq vertico-resize t)
@@ -197,7 +197,6 @@
   (define-key projectile-mode-map (kbd "C-c p f") 'projectile-ripgrep)
   (define-key projectile-mode-map (kbd "C-c p o") 'projectile-switch-project)
   (define-key projectile-mode-map (kbd "C-c p p") 'projectile-find-file)
-
   )
 
 
@@ -264,20 +263,6 @@
 
 (bind-key* (kbd "M-n") 'flymake-goto-next-error)
 (bind-key* (kbd "M-p") 'flymake-goto-prev-error)
-
-;; Vterm
-
-(defun vterm-mode-set-colors()
-	"Set the colors of vterm to match my personal taste."
-	(setq-local global-hl-line-mode nil)
-	;(turn-off-evil-mode)
-	(display-line-numbers-mode -1)
-	(setq left-fringe-width  0)
-	(setq right-fringe-width  0)
-	(set-window-fringes (selected-window) 0 0 nil)
-	(face-remap-add-relative 'default '(:background "#232627"))
-	(face-remap-add-relative 'default '(:foreground"#fcfcfc"))
-	)
 
 ;; Line movement
 (use-package drag-stuff
