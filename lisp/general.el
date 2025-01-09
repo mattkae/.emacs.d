@@ -304,6 +304,14 @@
           (lambda ()
             (setq indent-line-function (lambda () 'noindent))))
 
+(use-package ultra-scroll
+  :load-path "~/.emacs.d/lisp/ultra-scroll" ; if you git clone'd instead of package-vc-install
+  :init
+  (setq scroll-conservatively 101 ; important!
+        scroll-margin 0) 
+  :config
+  (ultra-scroll-mode 1))
+
 
 (provide 'general)
 ;;; general.el ends here
