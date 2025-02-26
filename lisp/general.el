@@ -65,6 +65,9 @@
 ;; Line highlighting
 (global-hl-line-mode 1)
 
+;; Line selection color
+(set-face-attribute 'region nil :background "#3b3911")
+
 ;; Initial major mode
 (setq initial-major-mode 'text-mode)
 
@@ -80,6 +83,7 @@
 ;; Modeline
 (use-package mood-line
   ;; Enable mood-line
+  :ensure t
   :config
   (mood-line-mode))
 
@@ -255,7 +259,7 @@
   :bind ("<f2>" . #'eglot-rename)
   :config
   (add-to-list 'eglot-server-programs '((c++-mode c-mode) "clangd-18"))
-  (add-to-list 'eglot-server-programs `((dart-mode) "/home/matthew/Programs/flutter/bin/dart" "language-server"))
+  (add-to-list 'eglot-server-programs `((dart-mode) "/home/matthew/Github/flutter/bin/dart" "language-server"))
   (add-hook 'c-mode-common-hook 'eglot-ensure)
   (add-hook 'dart-mode-hook 'eglot-ensure))
 
@@ -311,7 +315,6 @@
         scroll-margin 0) 
   :config
   (ultra-scroll-mode 1))
-
 
 (provide 'general)
 ;;; general.el ends here
