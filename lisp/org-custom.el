@@ -32,10 +32,10 @@
   ;;   (org-bullets-mode 1)
   ;;   )
 
-  (use-package org-modern
-    :ensure t
-    :config
-    (global-org-modern-mode))
+ (use-package org-modern
+   :ensure t
+   :config
+   (global-org-modern-mode))
 
   (setq org-ellipsis "…")
   (set-face-attribute 'org-ellipsis nil :inherit 'default :box nil)
