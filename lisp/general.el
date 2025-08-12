@@ -223,9 +223,6 @@
   (define-fringe-bitmap 'git-gutter-fr:modified [224] nil nil '(center repeated))
   (define-fringe-bitmap 'git-gutter-fr:deleted [128 192 224 240] nil nil 'bottom))
 
-(use-package magit
-  :ensure t)
-
 ;; icons
 (use-package all-the-icons
   :ensure t
