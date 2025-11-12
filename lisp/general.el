@@ -260,8 +260,8 @@
   :ensure t
   :bind ("<f2>" . #'eglot-rename)
   :config
-  (add-to-list 'eglot-server-programs '((c++-mode c-mode) "clangd-18"))
-  (add-to-list 'eglot-server-programs `((dart-mode) "/home/matthew/Github/flutter/bin/dart" "language-server"))
+  (add-to-list 'eglot-server-programs '((c++-mode c-mode) "clangd"))
+  (add-to-list 'eglot-server-programs `((dart-mode) "dart" "language-server"))
 
   (defun my-eglot-disable-on-type-formatting (orig-fn &rest args)
     "Disable on-type formatting by pretending the server doesn't support it."
