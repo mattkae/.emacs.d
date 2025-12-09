@@ -308,11 +308,6 @@
 (use-package yasnippet-snippets
   :ensure t)
 
-(use-package ledger-mode
-  :ensure t
-  :config
-  (add-to-list 'auto-mode-alist '("\\.ledger\\'" . ledger-mode)))
-
 (use-package ultra-scroll
   :load-path "~/.emacs.d/lisp/ultra-scroll" ; if you git clone'd instead of package-vc-install
   :init
