@@ -74,12 +74,12 @@
      "a27c00821ccfd5a78b01e4f35dc056706dd9ede09a8b90c6955ae6a390eb1c1e"
      default))
  '(package-selected-packages
-   '(all-the-icons company-quickhelp css-eldoc dracula-theme drag-stuff
-                   fish-mode flycheck git-gutter-fringe go-mode
-                   hl-todo ledger-mode marginalia markdown-mode
-                   mood-line orderless org-download org-modern
-                   org-roam perfect-margin plantuml-mode projectile
-                   pyvenv rg rust-mode vertico web-mode
+   '(all-the-icons clang-format company-quickhelp css-eldoc dracula-theme
+                   drag-stuff fish-mode flycheck git-gutter-fringe
+                   go-mode hl-todo ledger-mode marginalia
+                   markdown-mode mood-line orderless org-download
+                   org-modern org-roam perfect-margin plantuml-mode
+                   projectile pyvenv rg rust-mode vertico web-mode
                    yasnippet-snippets))
  '(package-vc-selected-packages '((aider :url "https://github.com/tninja/aider.el")))
  '(safe-local-variable-values
