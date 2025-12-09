@@ -313,18 +313,6 @@
   :config
   (add-to-list 'auto-mode-alist '("\\.ledger\\'" . ledger-mode)))
 
-(use-package plantuml-mode
-  :ensure t
-  :config
-  (add-to-list 'auto-mode-alist '("\\.puml\\'" . plantuml-mode))
-  (setq plantuml-jar-path "~/.emacs.d/plantuml-1.2023.11.jar")
-  (setq plantuml-default-exec-mode 'jar)
-  (setq plantuml-indent-level 4))
-
-(add-hook 'plantuml-mode-hook
-          (lambda ()
-            (setq indent-line-function (lambda () 'noindent))))
-
 (use-package ultra-scroll
   :load-path "~/.emacs.d/lisp/ultra-scroll" ; if you git clone'd instead of package-vc-install
   :init
