@@ -35,7 +35,7 @@
   (if (string= (buffer-file-name) "CMakeLists.txt")
       (mk/cpp/generate-compile-commands-cmake)))
 
-(defun mk/clang-format-buffer-if-project-file ()
+(defun mk/cpp/clang-format-buffer-if-project-file ()
   "Run clang-format-buffer only if a .clang-format exists in the Projectile project."
   (when (and (projectile-project-p) ; inside a projectile project
              (locate-dominating-file (buffer-file-name) ".clang-format"))
@@ -45,10 +45,10 @@
 (add-hook 'c-mode-common-hook
           (lambda ()
             (add-hook 'before-save-hook
-                      #'mk/clang-format-buffer-if-project-file
+                      #'mk/cpp/clang-format-buffer-if-project-file
                       nil 'local)))
 
-(add-hook 'after-save-hook 'maybe-regenerate-compile-commands)
+(add-hook 'after-save-hook 'mk/cpp/maybe-regenerate-compile-commands)
 
 (provide 'cpp)
 ;;; cpp.el ends here
