@@ -37,3 +37,7 @@ sudo apt install ripgrep gopls python3-pylsp clangd
 
 ## Org mode
 The configuration assumes that you have an `~/OrgRoam` folder and an `~/OrgRoam/daily` folder at the root of your home directory.
+
+## Custom
+Users may specify custom functionality in `./lisp/user.el`. This will be
+conditionally loaded if it is provided.

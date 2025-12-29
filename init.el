@@ -48,6 +48,7 @@
 (require 'rust)
 (require 'mk)
 (require 'resize-frame)
+(require 'user nil 'noerror)
 
 (require 'server)
 (unless (server-running-p)
