@@ -74,7 +74,15 @@
      "3c83b3676d796422704082049fc38b6966bcad960f896669dfc21a7a37a748fa"
      "a27c00821ccfd5a78b01e4f35dc056706dd9ede09a8b90c6955ae6a390eb1c1e"
      default))
- '(package-selected-packages nil)
+ '(package-selected-packages
+   '(all-the-icons clang-format cmake-mode company-quickhelp css-eldoc
+                   dart-mode dracula-theme drag-stuff flycheck
+                   git-gutter-fringe go-mode hl-todo ledger-mode magit
+                   marginalia markdown-mode mood-line nu-mode
+                   nushell-mode orderless org-download org-modern
+                   org-roam perfect-margin plantuml-mode projectile
+                   pyvenv rg rust-mode vertico web-mode yaml-mode
+                   yasnippet-snippets))
  '(package-vc-selected-packages '((aider :url "https://github.com/tninja/aider.el")))
  '(safe-local-variable-values
    '((eval setq-local org-log-done 'time) (js-indent-level . 4)))
