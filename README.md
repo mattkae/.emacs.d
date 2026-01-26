@@ -25,6 +25,7 @@ My emacs configuration file. This configuration only works with Emacs version 28
 - [hunspell](https://github.com/hunspell/hunspell): for spellcheck
 - [clangd](https://github.com/clangd/clangd): C/C++ language server
 - [dart](https://dart.dev/): dart language server
+- [rust-analyzer](https://rust-analyzer.github.io/): rust language server
 
 ## Fonts
 - JetBrains Mono
@@ -32,7 +33,8 @@ My emacs configuration file. This configuration only works with Emacs version 28
 
 ## Ubuntu 25.10 Install
 ```sh
-sudo apt install ripgrep gopls python3-pylsp clangd
+sudo apt install ripgrep gopls python3-pylsp clangd rustup
+rustup component add rust-analyzer
 ```
 
 ## Org mode
