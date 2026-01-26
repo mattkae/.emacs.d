@@ -62,8 +62,7 @@
 (setq org-default-notes-file (concat org-directory "/inbox.org"))
 
 (setq org-todo-keywords
-	    '((sequence "TODO" "PROGRESS" "VERIFY" "|" "DONE" "ABANDONED")
-        (sequence "IDEA(i)" "QUESTION(q)" "|" "RESOLVED")))
+	    '((sequence "TODO" "PROGRESS" "|" "DONE")))
 
 
 (setq org-return-follows-link  t)
@@ -158,6 +157,25 @@
   :ensure t)
 
 (setq org-log-repeat nil)
+
+(defun mk/org-clock-active-p ()
+  "Return non-nil if a clock is currently running."
+  (and (boundp 'org-clock-current-task)
+       org-clock-current-task))
+
+(defun mk/org-auto-clock-based-on-state ()
+  "Automatically clock in/out based on TODO state changes."
+  (when (derived-mode-p 'org-mode)
+    (pcase org-state
+      ("PROGRESS"
+       (unless (mk/org-clock-active-p)
+         (org-clock-in)))
+      ("DONE"
+       (when (mk/org-clock-active-p)
+         (org-clock-out))))))
+
+(add-hook 'org-after-todo-state-change-hook #'mk/org-auto-clock-based-on-state)
+(setq org-clock-history-length 0)
 
 (provide 'org-custom)
 ;;; org-custom.el ends here
